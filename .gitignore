@@ -7,6 +7,7 @@ plots.R
 plots.py
 weld_classification_reduced.py
 weld_classification.py
+model_reliability.jl
 
 # Ignore specific folders
 weld_classification/Dataset_partitioned/

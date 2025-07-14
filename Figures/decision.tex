@@ -18,22 +18,29 @@
                    text centered, minimum height=1.2cm, text width=2.4cm, align=center, font=\sffamily},
     value/.style={diamond, draw=orange!90!black, thick, fill=orange!20,
                   text centered, minimum height=1.2cm, text width=2cm, aspect=1.2, align=center, font=\sffamily},
-    arr/.style={->, >=Latex, thick}
+    arr/.style={->, >=Latex, thick},
+    % Legend styles (smaller versions)
+    legend_decision/.style={rectangle, draw=blue!80!black, thick, fill=blue!20,
+                           minimum height=0.4cm, minimum width=0.4cm},
+    legend_chance/.style={circle, draw=green!80!black, thick, fill=green!20,
+                         minimum height=0.4cm, minimum width=0.4cm},
+    legend_value/.style={diamond, draw=orange!90!black, thick, fill=orange!20,
+                        minimum height=0.4cm, minimum width=0.4cm, aspect=1}
 }
 
 \begin{tikzpicture}[node distance=1.8cm and 1.5cm] % y-distance and x-distance
 
     % Column 1: Initial Decision
-    \node[decision] (d1) {radiograph\\evalaution\\ method};
+    \node[decision] (d1) {radiograph\\evaluation\\ method};
 
     % Column 2: Connected to D1
     \node[value,    below right=1.5cm and 0.5cm of d1] (ac) {evaluation\\costs}; % Increased 'below' distance
-    \node[chance,   above right=0.7cm and 0.3cm of d1] (theta) {model\\parameters $\theta$};
+    \node[chance,   above right=0.7cm and 0.3cm of d1] (theta) {model\\parameters};
 
     % Column 3: True State & Model Prediction
-    \node[chance,   right=1.8cm of theta] (s) {true state,\\(scenario), $s$};
+    \node[chance,   right=1.8cm of theta] (s) {true state\\(scenario)};
     % Position s_hat to be more compact; relative to theta
-    \node[chance,   below=1.3cm of theta, xshift=1.2cm] (s_hat) {model\\prediction, $\hat{s}$};
+    \node[chance,   below=1.3cm of theta, xshift=1.2cm] (s_hat) {model\\prediction};
 
     % Column 4: Second Decision
     \node[decision, right=1.2cm of s_hat] (d2) {approve\\weld?};
@@ -59,6 +66,21 @@
 
     % True State (s) influences repair costs:
     \draw[arr] (s.east) .. controls +(east:0.8cm) and +(north:0.8cm) .. (rc.north);
+
+    % Legend
+    \begin{scope}[shift={(6.5, -4)}] % Position legend in lower right
+        % Decision
+        \node[legend_decision] (leg_dec) {};
+        \node[right=0.1cm of leg_dec, font=\sffamily\small] {decision};
+        
+        % Parameter (chance)
+        \node[legend_chance, right=2cm of leg_dec] (leg_par) {};
+        \node[right=0.1cm of leg_par, font=\sffamily\small] {parameter};
+        
+        % Outcome (value)
+        \node[legend_value, right=2.25cm of leg_par] (leg_out) {};
+        \node[right=0.1cm of leg_out, font=\sffamily\small] {outcome};
+    \end{scope}
 
 \end{tikzpicture}
 

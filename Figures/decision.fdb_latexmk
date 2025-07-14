@@ -1,12 +1,10 @@
 # Fdb version 4
-["pdflatex"] 1747149213.45104 "/Users/ddifrancesco/GitHub/model_risk/model risk/Figures/decision.tex" "decision.pdf" "decision" 1747149214.06181 0
-  "/Users/ddifrancesco/GitHub/model_risk/model risk/Figures/decision.tex" 1747149213.2678 2351 0bdee073643e19c34a6d6c4678223e56 ""
+["pdflatex"] 1751962782.29596 "/Users/ddifrancesco/GitHub/model_risk/Figures/decision.tex" "decision.pdf" "decision" 1751962782.94982 0
+  "/Users/ddifrancesco/GitHub/model_risk/Figures/decision.tex" 1751962782.1413 3403 4c15b009550081c352a624f7b9f12b35 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/helvetic/phvr7t.tfm" 1136768653 2520 53e01eef820ca829e42c1333c3fd02b9 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/helvetic/phvr8r.tfm" 1136768653 4712 9ef4d7d106579d4b136e1529e1a4533c ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb" 1136849748 44648 23115b2a545ebfe2c526c3ca99db8b95 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/helvetic/phvr7t.vf" 1136768653 1372 dc841a9f00a1a11b1443367ae6c5588e ""
   "/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
@@ -106,8 +104,8 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1746270671 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1746270634 3345729 c5c64423b9ede9d381953ce924b76545 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "decision.aux" 1747149214.0152 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
-  "decision.tex" 1747149213.2678 2351 0bdee073643e19c34a6d6c4678223e56 ""
+  "decision.aux" 1751962782.8979 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "decision.tex" 1751962782.1413 3403 4c15b009550081c352a624f7b9f12b35 ""
   (generated)
   "decision.aux"
   "decision.log"
