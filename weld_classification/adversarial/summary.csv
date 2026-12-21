@@ -1,0 +1,35 @@
+quantity,value
+Classifier,grouped_fold1
+Test images of lack of penetration that the classifier labels correctly (the sample is taken from these),415
+"Images in the sample, and the welds they are cut from","24, 2"
+Step size (normalised pixel values) and largest number of steps,"0.01, 1500"
+Images for which a counterfactual was found,10
+For these: gradient steps,29 to 1087
+For these: mean absolute change in a pixel (% of the grey scale),0.15 to 0.78
+For these: largest absolute change in a pixel (% of the grey scale),3.04 to 10.79
+"For these: units of the last hidden layer that are active, before the search",8 to 13
+"For these: units of the last hidden layer that are active, after the search",3 to 16
+For these: images with fewer units active after the search than before,8
+For these: highest probability of no anomaly after the search (%),71.07
+Images for which no counterfactual was found,14
+For these: mean absolute change in a pixel (% of the grey scale),0.24 to 0.75
+For these: class given to the changed image,"13 lack of penetration, 1 cracking"
+"For these: units of the last hidden layer (of 512) that are active, before the search",7 to 13
+"For these: units of the last hidden layer that are active, after the search",0 to 3
+For these: images for which no element of the gradient is larger than 0.0001 at the end of the search,9
+"For these: largest element of the gradient at the end of the search, for the other images",0.0032 to 0.0311
+Class probabilities when no unit of the last hidden layer is active (%),"no anomaly 24.9, cracking 28.7, porosity 14.6, lack of penetration 31.8"
+Image in the figures,RRT-42R_Img2_A80_S1_[6][21].png
+Image in the figures: probability of lack of penetration (%),100.0
+Image in the figures: probability of no anomaly after the search (%),34.33
+Image in the figures: class probabilities before the search (%),"no anomaly 0.0, cracking 0.0, porosity 0.0, lack of penetration 100.0"
+Image in the figures: class probabilities after the search (%),"no anomaly 34.3, cracking 10.7, porosity 20.7, lack of penetration 34.2"
+Image in the figures: gradient steps,744
+Image in the figures: first step at which the probability of lack of penetration is below 50%,29
+"Image in the figures: units of the last hidden layer that are active, before and after the search","9, 3"
+Image in the figures: mean absolute change in a pixel (% of the grey scale),0.35
+Image in the figures: largest absolute change in a pixel (% of the grey scale),3.7
+Image in the figures: rows that hold half of the saliency,59 to 95 of 128
+Image in the figures: share of the image in these rows (%),28.91
+Image in the figures: share of the counterfactual change in these rows (%),37.2
+Image in the figures: share of the Grad-CAM map in these rows (%),74.51

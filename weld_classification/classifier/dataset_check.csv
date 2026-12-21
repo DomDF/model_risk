@@ -1,0 +1,11 @@
+quantity,value
+Image files,24407
+Distinct images,21964
+Welds (the part of the file name before _Img),29
+Files in testing/,2443
+Files in testing/ that are a copy of a file in training/,2443
+Distinct images that are in training/ and validation/,0
+Welds with images in testing/,28
+"Of these, welds that also have images in training/",28
+"Files named ""- Copia"" (left out of the weld-grouped runs)",30
+Distinct images among them that have no other copy,28

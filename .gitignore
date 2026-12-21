@@ -1,0 +1,25 @@
+# Previous revisions and unused files, kept locally only
+archive/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Downloaded datasets (see weld_classification/README for how to obtain them)
+data/
+
+# Python environment and caches of the counterfactual explorer
+.venv/
+__pycache__/

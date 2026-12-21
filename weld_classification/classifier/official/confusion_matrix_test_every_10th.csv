@@ -1,0 +1,5 @@
+true_class,no anomaly,cracking,porosity,lack of penetration
+no anomaly,60,0,0,0
+cracking,0,76,0,1
+porosity,0,0,64,0
+lack of penetration,0,0,0,45

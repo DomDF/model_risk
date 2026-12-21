@@ -1,0 +1,68 @@
+weld,fold,true_class,no anomaly,cracking,porosity,lack of penetration
+RRT-09R,3,no anomaly,5,0,0,0
+RRT-101R,4,no anomaly,68,0,0,0
+RRT-102R,4,no anomaly,343,0,0,0
+RRT-105R,4,no anomaly,23,0,0,0
+RRT-107R,2,no anomaly,45,149,1,2
+RRT-11R,3,no anomaly,4,0,0,0
+RRT-12R,5,no anomaly,640,0,1,176
+RRT-13R,1,no anomaly,185,6,0,0
+RRT-15R,1,no anomaly,729,4,0,0
+RRT-20R,2,no anomaly,27,0,0,0
+RRT-23R,5,no anomaly,8,0,0,0
+RRT-24R,4,no anomaly,16,0,0,0
+RRT-26R,3,no anomaly,353,0,0,0
+RRT-27R,5,no anomaly,88,0,0,0
+RRT-29R,5,no anomaly,104,0,0,0
+RRT-30R,3,no anomaly,74,0,0,0
+RRT-31R,2,no anomaly,226,0,0,0
+RRT-39R,4,no anomaly,467,4,0,0
+RRT-40R,2,no anomaly,636,0,0,0
+RRT-42R,1,no anomaly,270,0,0,0
+RRT-88R,5,no anomaly,119,0,0,0
+RRT-90R,4,no anomaly,93,0,0,0
+RRT-94R,3,no anomaly,382,0,0,0
+RRT-99R,2,no anomaly,152,0,0,0
+RRT-101R,4,cracking,16,372,5,0
+RRT-102R,4,cracking,3,343,9,2
+RRT-105R,4,cracking,0,144,64,4
+RRT-13R,1,cracking,0,1530,7,53
+RRT-22R,3,cracking,2,38,32,156
+RRT-23R,5,cracking,2,418,4,8
+RRT-30R,3,cracking,0,28,0,353
+RRT-40R,2,cracking,0,93,6,46
+RRT-88R,5,cracking,11,545,91,102
+RRT-94R,3,cracking,4,292,26,361
+RRT-97R,4,cracking,4,41,69,1
+RRT-99R,2,cracking,2,1425,90,0
+bam5,4,cracking,0,35,33,0
+RRT-102R,4,porosity,9,45,139,10
+RRT-107R,2,porosity,1,14,292,1
+RRT-12R,5,porosity,1,8,836,6
+RRT-13R,1,porosity,0,1,70,0
+RRT-22R,3,porosity,3,3,332,0
+RRT-26R,3,porosity,1,6,391,61
+RRT-27R,5,porosity,2,0,51,54
+RRT-28R,1,porosity,0,3,310,0
+RRT-29R,5,porosity,0,6,90,2
+RRT-30R,3,porosity,0,0,134,2
+RRT-31R,2,porosity,0,2,432,0
+RRT-39R,4,porosity,4,100,1056,3
+RRT-40R,2,porosity,0,5,168,2
+RRT-42R,1,porosity,0,31,300,0
+RRT-88R,5,porosity,2,42,141,5
+RRT-90R,4,porosity,3,1,72,1
+RRT-94R,3,porosity,0,0,52,4
+RRT-98R,1,porosity,0,26,129,2
+RRT-99R,2,porosity,0,8,31,1
+bam5,4,porosity,0,3,150,0
+RRT-107R,2,lack of penetration,0,21,3,0
+RRT-20R,2,lack of penetration,0,350,5,689
+RRT-24R,4,lack of penetration,16,61,6,196
+RRT-26R,3,lack of penetration,5,0,4,868
+RRT-27R,5,lack of penetration,43,16,2,411
+RRT-28R,1,lack of penetration,0,365,4,257
+RRT-29R,5,lack of penetration,0,16,18,29
+RRT-42R,1,lack of penetration,0,44,22,109
+RRT-90R,4,lack of penetration,64,91,10,39
+bam5,4,lack of penetration,0,54,18,170

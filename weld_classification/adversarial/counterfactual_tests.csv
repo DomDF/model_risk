@@ -1,0 +1,25 @@
+file,weld,probability_true_class,steps,counterfactual_found,final_probability_target_class,final_class,mean_change_percent_of_grey_scale,largest_change_percent_of_grey_scale,hidden_units_active_before,hidden_units_active_after,largest_gradient_at_end
+RRT-28R_Img2_A80_S8_[6][38].png,RRT-28R,0.42129067,1500,false,0.32805422,lack of penetration,0.73,19.23,10,1,0.004001917
+RRT-28R_Img2_A80_S5_[3][24].png,RRT-28R,0.66190356,514,true,0.31055936,no anomaly,0.51,8.75,13,7,0.097734414
+RRT-28R_Img1_A80_S3_[4][18].png,RRT-28R,0.7627118,29,true,0.7107329,no anomaly,0.15,3.04,13,16,0.34301344
+RRT-28R_Img4_A80_S2_[3][37].png,RRT-28R,0.817485,1500,false,0.24910201,lack of penetration,0.47,7.22,11,0,0.0
+RRT-28R_Img4_A80_S3_[7][19].png,RRT-28R,0.8743845,418,true,0.3395315,no anomaly,0.35,5.17,10,4,0.031529494
+RRT-28R_Img3_A80_S2_[6][37].png,RRT-28R,0.89824146,1087,true,0.3640183,no anomaly,0.78,10.79,12,4,0.013977563
+RRT-28R_Img2_A80_S2_[4][34].png,RRT-28R,0.9308048,1500,false,0.24747007,lack of penetration,0.75,11.83,9,2,0.015559798
+RRT-28R_Img3_A80_S2_[8][34].png,RRT-28R,0.95957255,358,true,0.36463705,no anomaly,0.48,8.84,8,4,0.057604637
+RRT-28R_Img3_A80_S9_[3][2].png,RRT-28R,0.9794168,235,true,0.37633723,no anomaly,0.45,9.4,11,11,0.2290844
+RRT-42R_Img3_A80_S1_[6][5].png,RRT-42R,0.98671037,1500,false,0.28568405,lack of penetration,0.37,4.11,7,2,3.832049e-5
+RRT-42R_Img2_A80_S1_[7][17].png,RRT-42R,0.98979414,1500,false,0.2856825,lack of penetration,0.38,4.92,13,1,3.2306016e-6
+RRT-28R_Img2_A80_S5_[5][27].png,RRT-28R,0.9948586,167,true,0.3366195,no anomaly,0.44,8.01,10,7,0.07975766
+RRT-28R_Img2_A80_S3_[5][19].png,RRT-28R,0.997338,1500,false,0.24962243,cracking,0.7,10.08,9,1,9.444535e-6
+RRT-28R_Img3_A80_S3_[8][16].png,RRT-28R,0.9983235,828,true,0.34999755,no anomaly,0.46,6.64,10,5,0.015626632
+RRT-42R_Img2_A80_S1_[5][10].png,RRT-42R,0.99889475,1500,false,0.24910201,lack of penetration,0.44,5.1,9,0,0.0
+RRT-28R_Img3_A80_S4_[5][15].png,RRT-28R,0.9993581,57,true,0.3875805,no anomaly,0.19,4.05,11,6,0.096172296
+RRT-28R_Img3_A80_S2_[4][15].png,RRT-28R,0.9995802,1500,false,0.26953134,lack of penetration,0.42,6.02,12,2,0.0032096074
+RRT-42R_Img3_A80_S1_[8][13].png,RRT-42R,0.99979347,1500,false,0.24910201,lack of penetration,0.33,5.04,9,0,0.0
+RRT-42R_Img4_A80_S1_[7][21].png,RRT-42R,0.9998965,1500,false,0.28547466,lack of penetration,0.24,2.94,8,2,0.031089218
+RRT-42R_Img2_A80_S1_[6][21].png,RRT-42R,0.999962,744,true,0.34326255,no anomaly,0.35,3.7,9,3,0.022101961
+RRT-42R_Img2_A80_S1_[7][23].png,RRT-42R,0.9999869,1500,false,0.3210322,lack of penetration,0.42,5.05,10,3,0.025281101
+RRT-42R_Img4_A80_S2_[3][9].png,RRT-42R,0.99999774,1500,false,0.24910201,lack of penetration,0.36,4.7,8,0,0.0
+RRT-42R_Img2_A80_S1_[5][15].png,RRT-42R,0.99999964,1500,false,0.2856825,lack of penetration,0.4,5.14,7,1,9.972008e-6
+RRT-42R_Img4_A80_S1_[7][3].png,RRT-42R,1.0,1500,false,0.24910201,lack of penetration,0.68,7.06,7,0,0.0

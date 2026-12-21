@@ -1,0 +1,563 @@
+@techReport{DNV2021a,
+   author = {DNV},
+   title = {DNV-SE-0474 Risk based verification},
+   url = {https://standards.dnv.com/},
+   year = {2021}
+}
+@misc{DSIT2024,
+   author = {{Department for Science Innovation \& Technology}},
+   isbn = {978-1-5286-4565-2},
+   month = {2},
+   title = {Command Paper: CP 1019. A pro-innovation approach to AI regulation},
+   url = {https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach},
+   year = {2024}
+}
+@techReport{UKGovernment2023,
+   author = {{UK Government}},
+   institution = {{UK Government}},
+   keywords = {6.8258,Book,HMG,Management,Orange,Principles: Concepts: Design102,Risk},
+   title = {The Orange Book. Management of Risk – Principles and Concepts},
+   url = {https://www.gov.uk/government/publications/orange-book},
+   year = {2023}
+}
+@techReport{HMTreasury2015,
+   author = {{HM Treasury}},
+   institution = {{HM Treasury}},
+   isbn = {978-1-910337-67-7},
+   keywords = {978-1-910337-67-7,PU1740,The Aqua Book: guidance on producing quality analysis for government},
+   month = {3},
+   title = {The Aqua Book: guidance on producing quality analysis for government},
+   url = {https://www.gov.uk/government/publications/the-aqua-book-guidance-on-producing-quality-analysis-for-government},
+   year = {2015}
+}
+@techReport{FSA2009,
+   author = {{Financial Services Authority}},
+   institution = {{Financial Services Authority}},
+   title = {The Turner Review. A regulatory response to the global banking crisis},
+   year = {2009}
+}
+@article{Totino2023,
+   abstract = {In the last few years, extracting, analyzing and classifying welding defects in radiographic images received a great deal of attention in several industry manufacturing. Nowadays, computer vision affords considerable accuracy in many practical applications, but making automatic processes approachable also in this field is still a challenge. As an example, Convolutional Neural Networks (CNNs) are widely recognized as efficient and accurate classification structures, but, due to the limited availability of specific datasets, training a CNN to classify welding defects is not trivial. This paper presents a new dataset collecting 24,407 radiographic images related to several classes of welding defects: lack of penetration, cracks, porosity and no defect. The proposed dataset of welding defects in radiographic images is released freely to the research community. As an example of application, the dataset has been used to train a customized version of the SqueezeNet CNN obtaining a test accuracy higher than 93%.},
+   author = {Benito Totino and Fanny Spagnolo and Stefania Perri},
+   doi = {10.53375/ijecer.2023.320},
+   issue = {1},
+   journal = {International Journal of Electrical and Computer Engineering Research},
+   month = {3},
+   pages = {13-17},
+   publisher = {International Journal of Electrical and Computer Engineering Research},
+   title = {RIAWELC: A Novel Dataset of Radiographic Images for Automatic Weld Defects Classification},
+   volume = {3},
+   year = {2023}
+}
+@article{Perri2023,
+   abstract = {This letter presents a Convolutional Neural Network (CNN), named WelDeNet, customized to classify welding defects, such as lack of penetration (LP), cracks (CR), porosity (PO) and no defect (ND), by inspecting digitalized radiographic images. A new dataset that collects 24,407 images representing welding defects is also presented. WelDeNet consists of 14 cascaded convolutional layers and achieves a test accuracy of 99.5 %. When hardware implemented within the Raspberry Pi 3B + board, WelDeNet exhibits an inference time of only 134 ms, with CPU and memory utilizations of just 51 % and 47 MB, thus offering a promising solution easy-to-integrate in a real industrial environment.},
+   author = {Stefania Perri and Fanny Spagnolo and Fabio Frustaci and Pasquale Corsonello},
+   doi = {10.1016/j.mfglet.2022.11.006},
+   issn = {22138463},
+   journal = {Manufacturing Letters},
+   keywords = {Convolutional Neural Network,Dataset,Welding defect},
+   month = {1},
+   pages = {29-32},
+   publisher = {Elsevier Ltd},
+   title = {Welding defects classification through a Convolutional Neural Network},
+   volume = {35},
+   year = {2023}
+}
+@techReport{Letter11_7,
+   author = {{Board of Governors of the Federal Reserve System Office of the Comptroller of the Currency}},
+   institution = {{Federal Reserve}},
+   keywords = {Basel II,advanced approach,back testing,conceptual soundness,developmental evidence,effective challenge,governance,model,model development,model risk,ongoing monitoring,outcomes analysis,pillar 2,risk management,sensitivity analysis,stress testing,validation,vendor models},
+   title = {SR Letter 11-7 Supervisory Guidance on Model Risk Management},
+   year = {2011}
+}
+@inproceedings{Abid2021,
+   abstract = {Understanding and explaining the mistakes made by trained models is critical to many machine learning objectives, such as improving robustness, addressing concept drift, and mitigating biases. However, this is often an ad hoc process that involves manually looking at the model's mistakes on many test samples and guessing at the underlying reasons for those incorrect predictions. In this paper, we propose a systematic approach, conceptual counterfactual explanations (CCE), that explains why a classifier makes a mistake on a particular test sample(s) in terms of human-understandable concepts (e.g. this zebra is misclassified as a dog because of faint stripes). We base CCE on two prior ideas: counterfactual explanations and concept activation vectors, and validate our approach on well-known pretrained models, showing that it explains the models' mistakes meaningfully. In addition, for new models trained on data with spurious correlations, CCE accurately identifies the spurious correlation as the cause of model mistakes from a single misclassified test sample. On two challenging medical applications, CCE generated useful insights, confirmed by clinicians, into biases and mistakes the model makes in real-world settings.},
+   author = {Abubakar Abid and Mert Yuksekgonul and James Zou},
+   booktitle = {39th International Conference on Machine Learning, PMLR},
+   month = {6},
+   pages = {66-88},
+   title = {Meaningfully Debugging Model Mistakes using Conceptual Counterfactual Explanations},
+   url = {http://arxiv.org/abs/2106.12723},
+   year = {2021}
+}
+@inproceedings{Altmeyer2023,
+   abstract = {We present CounterfactualExplanations.jl: a package for generating Counterfactual Explanations (CE) and Algorithmic Recourse (AR) for black-box models in Julia. CE explain how inputs into a model need to change to yield specific model predictions. Explanations that involve realistic and actionable changes can be used to provide AR: a set of proposed actions for individuals to change an undesirable outcome for the better. In this article, we discuss the usefulness of CE for Explainable Artificial Intelligence and demonstrate the functionality of our package. The package is straightforward to use and designed with a focus on customization and extensibility. We envision it to one day be the go-to place for explaining arbitrary predictive models in Julia through a diverse suite of counterfactual generators.},
+   author = {Patrick Altmeyer and Arie Van Deursen and Cynthia C S Liem},
+   doi = {10.21105/jcon.00130},
+   booktitle = {JuliaCon Proceedings},
+   keywords = {Algorithmic Recourse,Counterfactual Explana-tions,Explainable Artificial Intelligence,Julia},
+   pages = {130},
+   title = {Explaining Black-Box Models through Counterfactuals},
+   year = {2023}
+}
+@article{DiFrancesco2025,
+   abstract = {Novel methods of data collection and analysis can enhance traditional risk management practices that rely on expert engineering judgment and established safety records, specifically when key conditions are met: Analysis is linked to the decisions it is intended to support, standards and competencies remain up to date, and assurance and verification activities are performed. This article elaborates on these conditions. The reason engineers are required to perform calculations is to support decision-making. Since humans are famously weak natural statisticians, rather than ask stakeholders to implicitly assimilate data, and arrive at a decision, we can instead rely on subject matter experts to explicitly define risk management decision problems. The results of engineering calculation can then also communicate which interventions (if any) are considered to be risk-optimal. It is also proposed that the next generation of engineering standards should learn from the success of open source software development in community building. Interacting with open datasets and code can promote engagement, identification (and resolution) of errors, training and ultimately competence. Finally, the profession's tradition of independent verification should also be applied to the complex models that will increasingly contribute to the safety of the built environment. Model assurance will be required to keep pace with model development to identify suitable use cases as adequately safe. These are considered to be increasingly important components in ensuring that methods of data-centric engineering can be safely and appropriately adopted in industry.},
+   author = {Domenic Di Francesco},
+   doi = {10.1017/dce.2025.10},
+   issn = {26326736},
+   journal = {Data-Centric Engineering},
+   keywords = {assurance,computational statistics,machine learning,risk management},
+   month = {2},
+   publisher = {Cambridge University Press},
+   title = {Risk management in the era of data-centric engineering},
+   volume = {6},
+   year = {2025}
+}
+@article{Lu2019,
+  author={Lu, Jie and Liu, Anjin and Dong, Fan and Gu, Feng and Gama, João and Zhang, Guangquan},
+  journal={IEEE Transactions on Knowledge and Data Engineering}, 
+  title={Learning under Concept Drift: A Review}, 
+  year={2019},
+  volume={31},
+  number={12},
+  pages={2346-2363},
+  keywords={Machine learning;Market research;Data analysis;Big Data;Mobile handsets;Data models;Cameras;Concept drift;change detection;adaptive learning;data streams},
+  doi={10.1109/TKDE.2018.2876857}}
+
+@techReport{BritishStandardsInstitute2004,
+   author = {{British Standards Institute}},
+   isbn = {0580454614},
+   title = {BS EN 14015 - Specification for the design and manufacture of site built,
+vertical, cylindrical, flat-bottomed, above ground, welded, steel
+tanks for the storage of liquids at ambient temperature and
+above},
+   year = {2004}
+}
+@techReport{BritishStandardsInstitute2021,
+   author = {{British Standards Institute}},
+   isbn = {9780539179477},
+   title = {BS EN 13445 - Unfired pressure vessels},
+   year = {2021}
+}
+@techReport{BritishStandardsInstitution1987,
+   author = {{British Standards Institution}},
+   isbn = {0580159175},
+   title = {BS 2633 - Specification for
+Class I arc welding of
+ferritic steel pipework
+for carrying fluids},
+   year = {1987}
+}
+
+@misc{Innes2018,
+  author    = {Mike Innes},
+  title     = {Flux: Elegant Machine Learning with Julia},
+  journal   = {Journal of Open Source Software},
+  year      = {2018},
+  doi       = {10.21105/joss.00602},
+}
+
+@inproceedings{Moses2020,
+ author = {Moses, William and Churavy, Valentin},
+ booktitle = {Advances in Neural Information Processing Systems},
+ editor = {H. Larochelle and M. Ranzato and R. Hadsell and M. F. Balcan and H. Lin},
+ pages = {12472--12485},
+ publisher = {Curran Associates, Inc.},
+ title = {Instead of Rewriting Foreign Code for Machine Learning, Automatically Synthesize Fast Gradients},
+ url = {https://proceedings.neurips.cc/paper/2020/file/9332c513ef44b682e9347822c2e457ac-Paper.pdf},
+ volume = {33},
+ year = {2020}
+}
+
+@inproceedings{Moses2021,
+author = {Moses, William S. and Churavy, Valentin and Paehler, Ludger and H\"{u}ckelheim, Jan and Narayanan, Sri Hari Krishna and Schanen, Michel and Doerfert, Johannes},
+title = {Reverse-Mode Automatic Differentiation and Optimization of GPU Kernels via Enzyme},
+year = {2021},
+isbn = {9781450384421},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3458817.3476165},
+doi = {10.1145/3458817.3476165},
+booktitle = {Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis},
+articleno = {61},
+numpages = {16},
+keywords = {CUDA, LLVM, ROCm, HPC, AD, GPU, automatic differentiation},
+location = {St. Louis, Missouri},
+series = {SC '21}
+}
+
+@inproceedings{Simonyan14,
+  author = {Karen Simonyan and Andrea Vedaldi and Andrew Zisserman},
+  title = "Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps",
+  booktitle = "Workshop at International Conference on Learning Representations",
+  year = "2014",
+}
+
+@article{bezanson2017,
+  title={Julia: A fresh approach to numerical computing},
+  author={Bezanson, Jeff and Edelman, Alan and Karpinski, Stefan and Shah, Viral B},
+  journal={SIAM review},
+  volume={59},
+  number={1},
+  pages={65--98},
+  year={2017},
+  publisher={SIAM},
+  url={https://doi.org/10.1137/141000671}
+}
+
+@article{NASA2008,
+author = {NASA},
+number = {I},
+pages = {1--28},
+title = {{NASA-STD-5009: Nondestructive Evaluation Requirements for Fracture-Critical Metallic Components}},
+year = {2008}
+}
+
+@techreport{NASA2020,
+author = {NASA},
+number = {January},
+pages = {1--10},
+title = {{PRC-6503: Process Specification for Radiographic Inspection}},
+year = {2020}
+}
+
+@techreport{DNV2021,
+author = {DNV},
+title = {{Risk management in marine and subsea operations}},
+year = {2021}
+}
+
+@book{AmericanPetroleumInstitute2008,
+author = {{American Petroleum Institute}},
+booktitle = {API Recommended Practice 581},
+isbn = {978-664-8806-69-4},
+title = {{Risk-Based Inspection Technology, API RP 581}},
+year = {2008}
+}
+
+@book{AmericanPetroleumInstitute2016,
+author = {{American Petroleum Institute}},
+edition = {Third Edit},
+title = {{Risk-Based Inspection, API RP 580}},
+year = {2016}
+}
+
+@misc{kares2025,
+      title={What Makes for a Good Saliency Map? Comparing Strategies for Evaluating Saliency Maps in Explainable AI (XAI)}, 
+      author={Felix Kares and Timo Speith and Hanwei Zhang and Markus Langer},
+      year={2025},
+      eprint={2504.17023},
+      archivePrefix={arXiv},
+      primaryClass={cs.HC},
+      url={https://arxiv.org/abs/2504.17023}, 
+}
+
+@inproceedings{Mitchell_2019,
+   title={Model Cards for Model Reporting},
+   url={http://dx.doi.org/10.1145/3287560.3287596},
+   DOI={10.1145/3287560.3287596},
+   booktitle={Proceedings of the Conference on Fairness, Accountability, and Transparency},
+   publisher={ACM},
+   author={Mitchell, Margaret and Wu, Simone and Zaldivar, Andrew and Barnes, Parker and Vasserman, Lucy and Hutchinson, Ben and Spitzer, Elena and Raji, Inioluwa Deborah and Gebru, Timnit},
+   year={2019},
+   month=jan, pages={220–229},
+   collection={FAT* ’19}
+}
+
+@article{Saidi2025,
+author = {Saidi, Pouria and Dasarathy, Gautam and Berisha, Visar},
+doi = {10.1016/j.patter.2025.101185},
+file = {:Users/ddifrancesco/Downloads/main.pdf:pdf},
+issn = {2666-3899},
+journal = {Patterns},
+number = {4},
+pages = {101185},
+publisher = {The Author(s)},
+title = {{Article Unraveling overoptimism and publication bias in ML- driven science Unraveling overoptimism and publication bias in ML-driven science}},
+url = {https://doi.org/10.1016/j.patter.2025.101185},
+volume = {6},
+year = {2025}
+}
+
+@article{Selvaraju2019,
+   title={Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization},
+   volume={128},
+   ISSN={1573-1405},
+   url={http://dx.doi.org/10.1007/s11263-019-01228-7},
+   DOI={10.1007/s11263-019-01228-7},
+   number={2},
+   journal={International Journal of Computer Vision},
+   publisher={Springer Science and Business Media LLC},
+   author={Selvaraju, Ramprasaath R. and Cogswell, Michael and Das, Abhishek and Vedantam, Ramakrishna and Parikh, Devi and Batra, Dhruv},
+   year={2019},
+   month=oct, pages={336–359} }
+
+@article{Raiffa1966,
+    title = {{Information Value Theory}},
+    year = {1966},
+    journal = {IEEE Transactions on System Science and Cybernetics},
+    author = {Raiffa, Howard},
+    number = {1},
+    pages = {22--34},
+    volume = {SSC-2}
+}
+
+@misc{Institute2024,
+author = {{The Alan Turing Institute}},
+title = {{Trustworthy and Ethical Assurance Platform}},
+url = {https://github.com/alan-turing-institute/AssurancePlatform},
+year = {2024}
+}
+
+@misc{burr_2024,
+  author       = {Burr, Christopher and
+                  Arana, Sophie and
+                  Gould Van Praag, Cassandra and
+                  Habli, Ibrahim and
+                  Kaas, Marten and
+                  Katell, Michael and
+                  Laher, Shakir and
+                  Leslie, David and
+                  Niederer, Steven and
+                  Ozturk, Berk and
+                  Polo, Nuala and
+                  Porter, Zoe and
+                  Ryan, Philippa and
+                  Sharan, Malvika and
+                  Solis Lemus, Jose and
+                  Strocchi, Marina and
+                  Westerling, Kalle},
+  title        = {Trustworthy and Ethical Assurance of Digital
+                   Health and Healthcare
+                  },
+  month        = jun,
+  year         = 2024,
+  publisher    = {Alan Turing Institute},
+  doi          = {10.5281/zenodo.10532573},
+  url          = {https://doi.org/10.5281/zenodo.10532573},
+}
+
+@book{BSI2023,
+author = {BSI},
+file = {:Users/ddifrancesco/Downloads/BS ISO-IEC 42001-2023--[2025-05-14--08-32-46 AM].pdf:pdf},
+isbn = {978 0 539 25362 7},
+mendeley-groups = {model_risk},
+publisher = {BSI Standards Limited},
+title = {{BS ISO-IEC 42001: Information technology — Artificial intelligence — Artificial intelligence concepts and terminology}},
+year = {2023}
+}
+
+@misc{DiFrancesco2023,
+      title={System Effects in Identifying Risk-Optimal Data Requirements for Digital Twins of Structures}, 
+      author={Domenic Di Francesco and Max Langtry and Andrew B. Duncan and Chris Dent},
+      year={2023},
+      eprint={2309.07695},
+      archivePrefix={arXiv},
+      primaryClass={stat.AP},
+      url={https://arxiv.org/abs/2309.07695}, 
+}
+
+@book{Jordaan2005,
+author = {Jordaan, Ian},
+booktitle = {Decisions Under Uncertainty: Probabilistic Analysis for Engineering Decisions},
+doi = {10.1017/CBO9780511804861},
+isbn = {0 521 78277 5},
+mendeley-groups = {DCE,VoI,FAD},
+publisher = {Cambridge University Press},
+title = {{Decisions under Uncertainty}},
+year = {2005}
+}
+
+@techreport{BankofEngland2023,
+author = {{Bank of England}},
+file = {:Users/ddifrancesco/Downloads/ss123.pdf:pdf},
+number = {May},
+institution = {{Bank of England}},
+pages = {1--14},
+title = {{PS6 / 23 – Model risk management principles for banks}},
+url = {https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss},
+year = {2023}
+}
+
+@techreport{BankofEngland2022,
+author = {{Bank of England}},
+file = {:Users/ddifrancesco/Downloads/artificial-intelligence.pdf:pdf},
+institution = {Bank of England},
+title = {{DP5 / 22 - Artificial Intelligence and Machine Learning}},
+year = {2022}
+}
+
+@article{Stahl2025,
+author = {St{\aa}hl, Christian and Lundqvist, Daniel and Reineholm, Cathrine},
+doi = {10.1016/j.ssci.2025.106917},
+file = {:Users/ddifrancesco/Downloads/1-s2.0-S0925753525001420-main.pdf:pdf},
+issn = {18791042},
+journal = {Safety Science},
+keywords = {Europe,Literature review,Occupational health and safety management,Organizational conditions,Regulations},
+number = {May},
+pages = {106917},
+publisher = {Elsevier Ltd},
+title = {{Improving work environments through regulation: A literature review on the influence of regulation, inspection practices and organizational conditions in European workplaces}},
+url = {https://doi.org/10.1016/j.ssci.2025.106917},
+volume = {191},
+year = {2025}
+}
+
+@article{Felin,
+author = {Felin, Teppo and Sako, Mari and Hullman, Jessica},
+year = {2025},
+doi = {10.2139/ssrn.5279401},
+file = {:Users/ddifrancesco/Downloads/ssrn-5279401.pdf:pdf},
+title = {{Artificial Intelligence and Actor-Specific Decisions}},
+url = {https://ssrn.com/abstract=5279401}
+}
+
+@article{Stavrou2025,
+author = {Stavrou, Nikolaos and Morelos, Joseph and {Di Francesco}, Domenic and Meliones, Apostolos and Progias, Pavlos and Duncan, Duffy},
+doi = {10.1017/dce.2024.59},
+file = {:Users/ddifrancesco/Downloads/development-verification-and-certification-of-a-digital-twin-for-a-voyage-data-recorder.pdf:pdf},
+issn = {26326736},
+journal = {Data-Centric Engineering},
+keywords = {digital twin,maritime safety,separated by semicolons,verification},
+title = {{Development, verification, and certification of a digital twin for a voyage data recorder}},
+volume = {6},
+year = {2025}
+}
+
+@article{Aven2009,
+   author = {Terje Aven},
+   doi = {10.1016/j.ssci.2008.10.008},
+   journal = {Safety Science},
+   number = {6},
+   pages = {798--806},
+   title = {Perspectives on risk in a decision-making context -- Review and discussion},
+   volume = {47},
+   year = {2009}
+}
+
+@article{Ale2015,
+   author = {B. J. M. Ale and D. N. D. Hartford and D. Slater},
+   doi = {10.1016/j.ssci.2015.02.012},
+   journal = {Safety Science},
+   pages = {90--100},
+   title = {{ALARP} and {CBA} all in the same game},
+   volume = {76},
+   year = {2015}
+}
+
+@article{Paltrinieri2019,
+   author = {Nicola Paltrinieri and Louise Comfort and Genserik Reniers},
+   journal = {Safety Science},
+   pages = {475--486},
+   title = {Learning about risk: Machine learning for risk assessment},
+   volume = {118},
+   year = {2019}
+}
+
+@article{Hegde2020,
+   author = {Jeevith Hegde and B{\o}rge Rokseth},
+   doi = {10.1016/j.ssci.2019.09.015},
+   journal = {Safety Science},
+   pages = {104492},
+   title = {Applications of machine learning methods for engineering risk assessment -- A review},
+   volume = {122},
+   year = {2020}
+}
+
+@article{Leoni2024,
+   author = {Leonardo Leoni and Ahmad BahooToroody and Mohammad Mahdi Abaei and Alessandra Cantini and Farshad BahooToroody and Filippo {De Carlo}},
+   doi = {10.1016/j.ssci.2023.106363},
+   journal = {Safety Science},
+   pages = {106363},
+   title = {Machine learning and deep learning for safety applications: Investigating the intellectual structure and the temporal evolution},
+   volume = {170},
+   year = {2024}
+}
+
+@article{JonesLee2011,
+   author = {Michael Jones-Lee and Terje Aven},
+   doi = {10.1016/j.ress.2011.02.006},
+   journal = {Reliability Engineering \& System Safety},
+   number = {8},
+   pages = {877--882},
+   title = {{ALARP}---What does it really mean?},
+   volume = {96},
+   year = {2011}
+}
+
+@book{HSE2001,
+   author = {{Health and Safety Executive}},
+   isbn = {0-7176-2151-0},
+   publisher = {HSE Books},
+   title = {Reducing risks, protecting people: {HSE}'s decision-making process},
+   year = {2001}
+}
+
+@article{Rubin1981TheBootstrap,
+    title = {{The Bayesian Bootstrap}},
+    year = {1981},
+    journal = {The Annals of Statistics},
+    author = {Rubin, Donald B.},
+    number = {1},
+    pages = {130--134},
+    volume = {9},
+    doi = {10.1214/aos/1176345338}
+}
+
+@inproceedings{Fucsok2000HumanEvaluation,
+    title = {{Human Factors: The NDE Reliability of Routine Radiographic Film Evaluation}},
+    year = {2000},
+    booktitle = {15th World Conference on Non-Destructive Testing},
+    author = {F{\"{u}}cs{\"{o}}k, Ferenc and M{\"{u}}ller, Christina and Scharmach, Martina},
+    address = {Rome, Italy},
+    url = {https://www.ndt.net/article/wcndt00/papers/idn740/idn740.htm}
+}
+
+@inproceedings{Fucsok2002ReliabilityFactor,
+    title = {{Reliability of Routine Radiographic Film Evaluation - An Extended ROC Study of the Human Factor}},
+    year = {2002},
+    booktitle = {8th European Conference on Non-Destructive Testing},
+    author = {F{\"{u}}cs{\"{o}}k, Ferenc and M{\"{u}}ller, Christina and Scharmach, Martina},
+    address = {Barcelona, Spain},
+    url = {https://www.ndt.net/article/ecndt02/429/429.htm}
+}
+
+@article{Nockemann1991ReliabilityInspections,
+    title = {{Reliability in NDT: ROC study of radiographic weld inspections}},
+    year = {1991},
+    journal = {NDT {\&} E International},
+    author = {Nockemann, C. and Heidt, H. and Thomsen, N.},
+    number = {5},
+    pages = {235--245},
+    volume = {24},
+    doi = {10.1016/0963-8695(91)90372-A}
+}
+
+@misc{DiFrancesco2026InterpretingModels,
+    title = {{Interpreting adversarial evidence in risk-based assurance of complex models}},
+    year = {2026},
+    author = {Di Francesco, Domenic and Sobey, Adam and Nathan, Christopher},
+    eprint = {2612.13586},
+    archivePrefix = {arXiv},
+    primaryClass = {stat.AP},
+    doi = {10.48550/arXiv.2612.13586}
+}
+
+@article{ICRP2007TheProtection,
+    title = {{The 2007 Recommendations of the International Commission on Radiological Protection. ICRP Publication 103}},
+    year = {2007},
+    journal = {Annals of the ICRP},
+    author = {{ICRP}},
+    number = {2--4},
+    pages = {1--332},
+    volume = {37},
+    doi = {10.1016/j.icrp.2007.10.003}
+}
+
+@techreport{CENELEC2017RailwaySafety,
+    title = {{EN 50126-2:2017 Railway applications. The specification and demonstration of Reliability, Availability, Maintainability and Safety (RAMS). Part 2: Systems approach to safety}},
+    year = {2017},
+    author = {{CENELEC}},
+    institution = {European Committee for Electrotechnical Standardization}
+}
+
+@article{Parasuraman2010ComplacencyIntegration,
+    title = {{Complacency and bias in human use of automation: an attentional integration}},
+    year = {2010},
+    journal = {Human Factors},
+    author = {Parasuraman, Raja and Manzey, Dietrich H.},
+    number = {3},
+    pages = {381--410},
+    volume = {52},
+    doi = {10.1177/0018720810376055}
+}

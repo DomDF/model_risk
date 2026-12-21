@@ -1,0 +1,68 @@
+weld,fold,true_class,images,correct,predicted_no_anomaly
+RRT-101R,4,cracking,393,372,16
+RRT-102R,4,cracking,357,343,3
+RRT-105R,4,cracking,212,144,0
+RRT-13R,1,cracking,1590,1530,0
+RRT-22R,3,cracking,228,38,2
+RRT-23R,5,cracking,432,418,2
+RRT-30R,3,cracking,381,28,0
+RRT-40R,2,cracking,145,93,0
+RRT-88R,5,cracking,749,545,11
+RRT-94R,3,cracking,683,292,4
+RRT-97R,4,cracking,115,41,4
+RRT-99R,2,cracking,1517,1425,2
+bam5,4,cracking,68,35,0
+RRT-107R,2,lack of penetration,24,0,0
+RRT-20R,2,lack of penetration,1044,689,0
+RRT-24R,4,lack of penetration,279,196,16
+RRT-26R,3,lack of penetration,877,868,5
+RRT-27R,5,lack of penetration,472,411,43
+RRT-28R,1,lack of penetration,626,257,0
+RRT-29R,5,lack of penetration,63,29,0
+RRT-42R,1,lack of penetration,175,109,0
+RRT-90R,4,lack of penetration,204,39,64
+bam5,4,lack of penetration,242,170,0
+RRT-09R,3,no anomaly,5,5,5
+RRT-101R,4,no anomaly,68,68,68
+RRT-102R,4,no anomaly,343,343,343
+RRT-105R,4,no anomaly,23,23,23
+RRT-107R,2,no anomaly,197,45,45
+RRT-11R,3,no anomaly,4,4,4
+RRT-12R,5,no anomaly,817,640,640
+RRT-13R,1,no anomaly,191,185,185
+RRT-15R,1,no anomaly,733,729,729
+RRT-20R,2,no anomaly,27,27,27
+RRT-23R,5,no anomaly,8,8,8
+RRT-24R,4,no anomaly,16,16,16
+RRT-26R,3,no anomaly,353,353,353
+RRT-27R,5,no anomaly,88,88,88
+RRT-29R,5,no anomaly,104,104,104
+RRT-30R,3,no anomaly,74,74,74
+RRT-31R,2,no anomaly,226,226,226
+RRT-39R,4,no anomaly,471,467,467
+RRT-40R,2,no anomaly,636,636,636
+RRT-42R,1,no anomaly,270,270,270
+RRT-88R,5,no anomaly,119,119,119
+RRT-90R,4,no anomaly,93,93,93
+RRT-94R,3,no anomaly,382,382,382
+RRT-99R,2,no anomaly,152,152,152
+RRT-102R,4,porosity,203,139,9
+RRT-107R,2,porosity,308,292,1
+RRT-12R,5,porosity,851,836,1
+RRT-13R,1,porosity,71,70,0
+RRT-22R,3,porosity,338,332,3
+RRT-26R,3,porosity,459,391,1
+RRT-27R,5,porosity,107,51,2
+RRT-28R,1,porosity,313,310,0
+RRT-29R,5,porosity,98,90,0
+RRT-30R,3,porosity,136,134,0
+RRT-31R,2,porosity,434,432,0
+RRT-39R,4,porosity,1163,1056,4
+RRT-40R,2,porosity,175,168,0
+RRT-42R,1,porosity,331,300,0
+RRT-88R,5,porosity,190,141,2
+RRT-90R,4,porosity,77,72,3
+RRT-94R,3,porosity,56,52,0
+RRT-98R,1,porosity,157,129,0
+RRT-99R,2,porosity,40,31,0
+bam5,4,porosity,153,150,0
