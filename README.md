@@ -15,6 +15,12 @@ A model that informs a safety decision is a source of risk.
 
 The example asks when the manual evaluation of weld radiographs can be replaced by a classifier, or by a hybrid of the classifier and an inspector.
 
+## The interactive app
+
+<img width="1552" height="1040" alt="image" src="https://github.com/user-attachments/assets/d0a39c5a-afa6-4828-8dbd-ae54659300a2" />
+
+Find vulnerabilities in a high scoring computer vision model using adversarial methods.
+
 ## What is in this repository
 
 | Folder | Contents |
