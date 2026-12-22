@@ -1,6 +1,6 @@
 # Is Your Model Risk ALARP?
 
-Code, results and manuscript for the paper *Is Your Model Risk ALARP? Evaluating Prospective Safety-Critical Applications of Complex Models*
+Code, results and manuscript for the paper *Is Your Model Risk ALARP? Evaluating Prospective Safety-Critical Applications of Complex Models*. This work was supported by the Alan Turing Institute and the Health and Safety Executive.
 
 Preprint: <https://doi.org/10.48550/arXiv.2507.10817>
 
