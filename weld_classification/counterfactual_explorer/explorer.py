@@ -59,6 +59,7 @@ GOOD = (38, 196, 150)
 BAD = (240, 114, 44)
 CLASS_COLOURS = [(38, 196, 150), (240, 114, 44), (240, 228, 66), (214, 138, 190)]
 LIGHTER, DARKER = (230, 159, 0), (86, 180, 233)         # in the difference view
+DIFFERENCE_FULL = 0.10                  # the change in a pixel that is shown in full colour
 
 PAPER_URL = "https://doi.org/10.48550/arXiv.2507.10817"
 FIGURE_IMAGE = "RRT-42R_Img2_A80_S1_[6][21].png"     # the image in the paper's figures
@@ -799,11 +800,12 @@ class Explorer:
         return pygame.transform.smoothscale(surface, size)
 
     def difference_rgb(self):
+        # a fixed scale, so that the colours grow as the image is changed further. The square
+        # root keeps the small changes of a targeted attack visible
         difference = self.current - self.original
-        largest = max(float(np.abs(difference).max()), 0.002)
-        strength = (np.abs(difference) / largest) ** 0.7
+        strength = np.sqrt(np.minimum(np.abs(difference) / DIFFERENCE_FULL, 1))
         colours = np.where((difference > 0)[:, :, None], np.array(LIGHTER, np.float32), np.array(DARKER, np.float32)) * strength[:, :, None]
-        return colours + np.array((8, 11, 20), np.float32) * (1 - strength[:, :, None]), largest
+        return colours + np.array((8, 11, 20), np.float32) * (1 - strength[:, :, None])
 
     def canvas_surface(self, size):
         key = (self.view, self.revision, self.show_original, self.saliency_revision, size)
@@ -812,7 +814,7 @@ class Explorer:
         if self.show_original:
             surface = self.grey_surface(self.original, size)
         elif self.view == "difference":
-            surface = self.colour_surface(self.difference_rgb()[0], size)
+            surface = self.colour_surface(self.difference_rgb(), size)
         elif self.view in ("saliency", "grad-cam") and self.saliency is not None:
             heat = self.saliency["saliency" if self.view == "saliency" else "grad_cam"]
             grey = np.repeat(self.current[:, :, None] * 255, 3, axis=2) * 0.55
@@ -847,7 +849,7 @@ class Explorer:
         if self.show_original:
             self.pill(x + 12, y + 12, "Original")
         elif self.view == "difference":
-            self.pill(x + 12, y + 12, f"Orange: lighter  ·  blue: darker  ·  full colour: {percent(self.difference_rgb()[1])} of the grey scale")
+            self.pill(x + 12, y + 12, f"Orange: lighter  ·  blue: darker  ·  full colour: {DIFFERENCE_FULL:.0%} of the grey scale or more")
         elif self.view in ("saliency", "grad-cam"):
             fresh = self.saliency is not None and self.saliency_revision == self.revision
             name = "Saliency" if self.view == "saliency" else "Grad-CAM"

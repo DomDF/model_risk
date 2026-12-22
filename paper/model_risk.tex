@@ -39,7 +39,7 @@
 
 
 \begin{abstract}
-A model that informs a safety decision is a source of risk. This model risk is new to safety-critical engineering, and this paper argues that it should be managed within existing risk management frameworks: identified as a hazard at the level of specific incorrect outputs, quantified, and reduced until it is As Low As Reasonably Practicable (ALARP). A complex model must be adopted with an imperfect understanding of it. A Bayesian estimate of its reliability, from tests on representative data, quantifies how often it fails and how uncertain this remains, and adversarial testing tests it to failure, as proof testing does for physical assets. The uncertainty in reliability is the basis for value of information analysis, which provides the quantitative part of an ALARP argument for testing: it expresses the expected risk reduction from further verification in the same units as its cost, so that the two can be tested for gross disproportion. The approach is demonstrated for a practical question: when can the manual evaluation of weld radiographs be replaced by an automated or hybrid strategy? With illustrative costs, the answer depended less on what was unknown about the model than on what was unknown about the inspector it would replace. Against a perfect inspector, automation saved cost at the expense of safety, and was justified only above a proportion of sound welds that increased with the weight given to safety. Against an inspector who missed more anomalies than the model, automation was the safer option.
+A model that informs a safety decision is a source of risk. This model risk is new to safety-critical engineering, and this paper argues that it should be managed within existing risk management frameworks: identified as a hazard at the level of specific incorrect outputs, quantified, and reduced until it is As Low As Reasonably Practicable (ALARP). A complex model must be adopted with an imperfect understanding of it. A Bayesian estimate of its reliability, from tests on representative data, quantifies how often it fails and how uncertain this remains, and adversarial testing tests it to failure, as physical assets are tested beyond their service conditions. The uncertainty in reliability is the basis for value of information analysis, which provides the quantitative part of an ALARP argument for testing: it expresses the expected risk reduction from further verification in the same units as its cost, so that the two can be tested for gross disproportion. The approach is demonstrated for a practical question: when can the manual evaluation of weld radiographs be replaced by an automated or hybrid strategy? With illustrative costs, the answer depended less on what was unknown about the model than on what was unknown about the inspector it would replace. Against a perfect inspector, automation saved cost at the expense of safety, and was justified only above a proportion of sound welds that increased with the weight given to safety. Against an inspector who missed more anomalies than the model, automation was the safer option.
 
 \end{abstract}
 
@@ -77,10 +77,11 @@ Model Risk, ALARP, Value of Information, Decision Analysis Under Uncertainty, AI
         $C^{(g)}_{i,:}$ & row $i$ of the confusion matrix of group $g$ of tests \\
         $d(m_o)$ & decision rule: the action taken given model output $m_o$ \\
         $D$ & verification data \\
-        $m$ & a proposed model from a set of available models, $M$  \\
-        $m^*$ & model with the lowest model risk, $\mathcal{R}_m$  \\
+        $m$ & a model or strategy from the set of alternatives, $M$  \\
+        $m^*$ & alternative with the lowest model risk, $\mathcal{R}_m$  \\
         $m_o$ & specific output from a model $m$ \\
-        $M$ & set of available models\\
+        $M$ & set of alternatives, including existing practice\\
+        $M_O$ & set of possible outputs of a model \\
         $N_i$ & total count for true class $i$ from a classification model \\
         $q$ & probability that an inspector misses an anomaly \\
         $r$ & probability of a false call by an inspector \\
@@ -106,7 +107,7 @@ This paper argues that model risk, which is new to safety-critical engineering b
 \begin{enumerate}
     \item \textbf{hazard identification}: the hazards of a model are its incorrect outputs, identified at the boundary between model outputs and decisions, so that complex models, hybrid strategies, and existing practice can be ranked by expected cost on a common scale;
     \item \textbf{reliability}: a decision to adopt a model must be made with an imperfect understanding of it. A Bayesian estimate of its reliability, from the results of tests on representative data, quantifies what is known and what remains uncertain. The ranking of strategies depends on the mean of this estimate and the value of further verification depends on its uncertainty, so it is the basis for the value of information analysis;
-    \item \textbf{testing to failure}: adversarial testing tests the model to failure, as proof testing does for physical assets, and shows how it fails;
+    \item \textbf{testing to failure}: adversarial testing tests the model to failure, as physical assets are tested beyond their service conditions, and shows how it fails;
     \item \textbf{sufficiency of testing}: value of information analysis expresses what further verification is worth in the same units as its cost, and is the quantitative part of an ALARP argument that verification is sufficient;
     \item \textbf{demonstration}: the framework is used, with illustrative costs, to answer a practical question: when can the manual evaluation of weld radiographs be replaced by an automated or hybrid strategy?
 \end{enumerate}
@@ -119,7 +120,7 @@ UK government guidance has highlighted the need to regulate AI in a way that mit
 The financial sector developed comprehensive guidance on model risk following the global financial crash in 2008. The Financial Services Authority’s review of the crisis \cite{FSA2009} cited (amongst other factors) a misplaced trust in complex modelling strategies that failed to account for tail behaviour (extreme, low-probability events) and inter-dependencies:
 
 \begin{quote}
-    \emph{Mathematical sophistication ended up not containing risk, but providing false assurance that other prima facie indicators  ...could be safely ignored.}
+    \emph{Mathematical sophistication ended up not containing risk, but providing false assurance that other prima facie indicators \ldots{} could be safely ignored.}
 \end{quote}
 
 Model risk is now treated by banks as a principal risk, and is subject to specific regulation in the US \cite{Letter11_7} and the UK \cite{BankofEngland2023}. This regulation, and similar professional standards, have caused a deep and lasting change in bank modelling culture internationally. The UK regulation sets out five principles: (i) all models should be inventoried and their risk classified; (ii) models should be governed within a model risk framework, for which the board is accountable; (iii) model development, implementation, and use should meet high standards of design, data quality, testing, and documentation; (iv) an independent validation function should provide ongoing challenge, including performance monitoring; and (v) models should sit within a control environment of testing, monitoring, use restrictions, and escalation. This wider view of model risk is especially important when models are automated, complex, or black-box \cite{BankofEngland2022}.
@@ -140,14 +141,14 @@ In summary, existing guidance describes good model governance and requires scrut
 
 Risk is defined here as the expected consequence of an activity, consistent with engineering practice in the subsea \cite{DNV2021} and petrochemical \cite{AmericanPetroleumInstitute2008, AmericanPetroleumInstitute2016} industries. This allows decision alternatives to be ranked \cite{DiFrancesco2025}, and interventions to be justified when their expected benefits outweigh their expected costs. Expected values alone can conceal uncertainty that matters to a decision \cite{Aven2009PerspectivesDiscussion}, so the uncertainty in model reliability and consequences is retained here, and its relevance to the decision is quantified (Section \ref{sect:voi}).
 
-The risk associated with using model $m$ is denoted $\mathcal{R}_m$. Scenarios $s \in S$ occur with probability $\Pr(s)$, and within each scenario the model produces output $m_o \in M_O$ with probability $\Pr(m_o \mid s)$. Model risk is the expected impact, $\mathcal{I}(s, m_o)$, over both, see Equation \ref{eq:risk}. Desirable outcomes contribute negative values.
+The risk associated with using model $m$ is denoted $\mathcal{R}_m$. Scenarios $s \in S$ occur with probability $\Pr(s)$, and within each scenario the model produces an output $m_o$, from its set of possible outputs $M_O$, with probability $\Pr(m_o \mid s)$. Model risk is the expected impact, $\mathcal{I}(s, m_o)$, over both, see Equation \ref{eq:risk}. Desirable outcomes contribute negative values.
 
 \begin{equation}
     \mathcal{R}_m = \int_{S} \int_{M_O} \Pr(s) \cdot \Pr(m_o \mid s) \cdot \mathcal{I}(s, m_o) \, dm_o \, ds
     \label{eq:risk}
 \end{equation}
 
-Model risk allows alternatives to be compared, for instance a standardised simple approach and a complex black-box model. The set of alternatives, $M$, should include existing practice, which has a model risk of its own. The risk-optimal model, $m^*$, is identified in Equation \ref{eq:risk_opt_model}.
+Model risk allows alternatives to be compared, for instance a standardised simple approach and a complex black-box model. The set of alternatives, $M$, should include existing practice, which has a model risk of its own, and may include strategies that combine a model with existing practice. The risk-optimal alternative, $m^*$, is identified in Equation \ref{eq:risk_opt_model}.
 
 \begin{equation}
     m^{*} =  \mathop{\arg \min}\limits_{m \in M} \; \mathcal{R}_{m}
@@ -199,12 +200,14 @@ The posterior represents the epistemic uncertainty in model reliability, which d
 
 Tests on representative data estimate how often a model fails. They do not show how it fails, or how far a correctly classified input is from failure. Physical assets are tested beyond their service conditions for the same reason: a material test identifies a failure mode and the resistance to it, and a proof test demonstrates a margin above the service load. Adversarial methods are the equivalent for a complex model. They search for a change to an input that causes an incorrect output \cite{DiFrancesco2026InterpretingModels}.
 
-The margin that they measure is robustness. For a model $m$ and an input $z$, the robustness $\rho(z)$ is the smallest change to the input that changes the output, see
+The margin that they measure is robustness. For a model $m$ and an input $z$, the robustness $\rho(z)$ is the smallest change to the input that changes the output:
 
 \begin{equation}
     \rho(z) = \min_{z'} \lVert z' - z \rVert \quad \text{subject to} \quad m(z') \neq m(z)
     \label{eq:robustness}
 \end{equation}
+%
+\noindent where $\lVert \cdot \rVert$ is a measure of the size of the change, such as the mean absolute change to a pixel of an image.
 
 Robustness is not reliability. Reliability is the probability of a correct output for the inputs that arise in operation (Section \ref{sect:reliability}), and robustness does not state how probable a change of a given size is \cite{DiFrancesco2026InterpretingModels}. The comparison with a proof test also has a limit. A component that survives a proof test has a resistance greater than the load that was applied, whereas a model that survives an adversarial search has only been shown not to fail for the inputs that were searched \cite{DiFrancesco2026InterpretingModels}.
 
@@ -226,7 +229,7 @@ In this framework, the decision analysis directs these methods to the most costl
 
 \subsection{Value of information and ALARP} \label{sect:voi}
 
-Higher risk applications require at least as much verification as lower risk applications. Value of Information (VoI) analysis \cite{Raiffa1966} provides a quantitative rationale for a proportionate extent of verification. It compares two decisions:
+Higher-risk applications require at least as much verification as lower-risk applications. Value of Information (VoI) analysis \cite{Raiffa1966} provides a quantitative rationale for a proportionate extent of verification. It compares two decisions:
 
 \begin{enumerate}
     \item \textbf{prior decision}: the model is selected using current estimates of reliability, see Equation \ref{eq:prior_costs}.
@@ -256,7 +259,7 @@ Model risk is ALARP when no available measure would reduce it further at a cost 
 
 This calculation is the quantitative part of an ALARP argument, and not the whole of it. Relevant good practice is expected to be met before costs and benefits are compared, the disproportion factor is a judgement, and expected costs do not represent the greater concern that is attached to accidents with many casualties \cite{HealthandSafetyExecutive2001ReducingPeople}. VoI is also conditional on the reliability estimate, and so on test data that represent operation. It indicates whether enough representative testing has been done. Whether representative testing is enough is the question addressed by testing to failure (Section \ref{sect:adversarial}). Its results also indicate what further verification should consist of. Where a model has a small margin against a costly error, the conditions under which that margin may be exceeded can be treated as further scenarios, and the VoI of tests under those conditions follows from the same equations.
 
-Two points determine what is averaged before the minimisation in these equations. First, verification does not inform every uncertain input. Uncertain costs are therefore averaged over before the optimal model is identified. Second, when one model is to be selected for all scenarios, $\mathcal{R}_m(\theta)$ is weighted by $\Pr(s)$ before the minimisation, as in Equation \ref{eq:risk}.
+Two points determine what is averaged before the minimisation in Equations \ref{eq:prior_costs} and \ref{eq:prepost_costs}. First, verification does not inform every uncertain input. Uncertain costs are therefore averaged over before the optimal model is identified. Second, when one model is to be selected for all scenarios, $\mathcal{R}_m(\theta)$ is weighted by $\Pr(s)$ before the minimisation, as in Equation \ref{eq:risk}.
 
 \section{Example: automated evaluation of weld radiographs}\label{sect:examples_raddt}
 
@@ -266,7 +269,7 @@ Welded steel is used in critical infrastructure globally, including bridges, bui
 
 Radiographic testing is required for a proportion of the welds in a project, which is between $1\%$ and $100\%$ for tanks \cite{BritishStandardsInstitute2004}. Acceptance depends on the type of anomaly: cracking and lack of fusion are never permitted in pressure vessels, whereas porosity can be permissible depending on its dimensions \cite{BritishStandardsInstitute2021}.
 
-An inspector may take minutes to review each image and to locate and classify critical anomalies. Computer vision models operate in near real-time, and a sufficiently reliable model would address the limitations of manual interpretation, such as inconsistency, speed, and fatigue. A dataset of weld radiographs \cite{Totino2023} has previously been used to demonstrate image classification models for this task \cite{Perri2023}. Whether a machine learning model \emph{can} classify weld radiographs is outside the scope of this paper: computer vision is a mature field, and its performance continues to improve. The question considered here is how a safety argument can be made for a proposed use of such a model, and when that use is the risk-optimal solution.
+An inspector may take minutes to review each image and to locate and classify critical anomalies. Computer vision models operate in near real-time, and a sufficiently reliable model would address the limitations of manual evaluation, such as inconsistency, speed, and fatigue. A dataset of weld radiographs \cite{Totino2023} has previously been used to demonstrate image classification models for this task \cite{Perri2023}. Whether a machine learning model \emph{can} classify weld radiographs is outside the scope of this paper: computer vision is a mature field, and its performance continues to improve. The question considered here is how a safety argument can be made for a proposed use of such a model, and when that use is the risk-optimal solution.
 
 The dataset consists of images cut from radiographs of welds, each labelled as cracking, porosity, lack of penetration, or no anomaly. Examples of each class are shown in Figure \ref{fig:weld_examples}. Images cut from the same weld overlap, so the classification model was trained and tested five times, each time withholding the images of a different group of welds. Every image was therefore classified by a model that was not trained on any image of the same weld, and the test results describe five models of the same design.
 
@@ -300,11 +303,11 @@ Figure \ref{fig:inf_diag} presents the quality assurance decision as an influenc
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{Figures/decision.pdf}
-    \caption{Influence diagram describing decision problem of evaluation of radiographs for quality assurance of welds}
+    \caption{Influence diagram of the decision problem: the evaluation of radiographs for the quality assurance of welds}
     \label{fig:inf_diag}
 \end{figure}
 
-The scenario, $s$, is the true state of a weld, and the model output, $m_o$, is the class to which the model assigns the highest probability. Three strategies are compared:
+The scenario, $s$, is the true state of a weld, and the model output, $m_o$, is the class to which the model assigns the highest probability. Three strategies are compared, which are the alternatives $m \in M$ of Section \ref{sect:risk_of_models}:
 
 \begin{enumerate}
     \item \textbf{manual evaluation}: every radiograph is assessed by a trained inspector, and any anomaly identified is repaired.
@@ -322,8 +325,8 @@ The costs of each action and outcome are listed in Table \ref{tab:fundamental_co
     \midrule
     Manual evaluation of one radiograph & 350 \\
     \addlinespace
-    Repairing cracking & 1000 \\
-    Repairing lack of penetration & 3000 \\
+    Repairing cracking & 1,000 \\
+    Repairing lack of penetration & 3,000 \\
     Repairing porosity & 500 \\
     \addlinespace
     Failure due to unrepaired lack of penetration & $\mathcal{C}_{\text{fail}}$ \\
@@ -337,7 +340,7 @@ The costs of each action and outcome are listed in Table \ref{tab:fundamental_co
 
 The inspector is initially assumed to classify every radiograph without error. This is unrealistic, but it is the most challenging benchmark for the complex model. The assumption is relaxed in Section \ref{sect:inspector}.
 
-The failure cost, $\mathcal{C}_{\text{fail}}$, is uncertain and is represented by a mixture of two failure modes, with weights $\pi_i$ and component distributions $f_i$, see Equations \ref{eq:c_fail_general} and \ref{eq:c_fail_components}. Minor failures (for instance leaks from pressure vessels) occur $75\%$ of the time, and major failures (such as ruptures), with potentially severe consequences, occur $25\%$ of the time. The Gamma distribution is parameterised by its shape and scale. The expected failure cost is \pounds $97,500$, and samples are plotted in Figure \ref{fig:c_fail}.
+The failure cost, $\mathcal{C}_{\text{fail}}$, is uncertain and is represented by a mixture of two failure modes, with weights $\pi_i$ and component distributions $f_i$, see Equations \ref{eq:c_fail_general} and \ref{eq:c_fail_components}. Minor failures (for instance leaks from pressure vessels) occur $75\%$ of the time, and major failures (such as ruptures), with potentially severe consequences, occur $25\%$ of the time. $\mathcal{N}^+$ is a normal distribution truncated at zero, and the Gamma distribution is parameterised by its shape and scale. The expected failure cost is \pounds$97{,}500$, and samples are plotted in Figure \ref{fig:c_fail}.
 
 \begin{equation}
     \mathcal{C}_{\text{fail}} \sim \sum_{i=1}^{2} \pi_i \cdot f_i, \quad (\pi_1, \pi_2) = (0.75, 0.25)
@@ -363,7 +366,7 @@ The costs in this example are illustrative. The analysis is equally compatible w
 
 \subsection{Model reliability} \label{sect:reliability_results}
 
-Table \ref{tab:confusion_matrix} shows the confusion matrix from the $21,936$ test images. The model classified $83\%$ of them correctly. When a model of the same design was trained and tested on the split provided with the dataset, in which every test image is also a training image, it classified $99.4\%$ correctly. That result does not describe performance on a new weld, and would have understated the model risk considerably.
+Table \ref{tab:confusion_matrix} shows the confusion matrix from the $21{,}936$ test images. The model classified $83\%$ of them correctly. When a model of the same design was trained and tested on the split provided with the dataset, in which every test image is also a training image, it classified $99.4\%$ correctly. That result does not describe performance on a new weld, and would have understated the model risk considerably.
 
 \begin{table}[htbp]
     \centering
@@ -389,7 +392,7 @@ Images of the same weld are not independent tests, so the weld is the unit of th
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{Figures/model_reliability.pdf}
-    \caption{Marginal posterior densities for classification probabilities given true damage states}
+    \caption{Marginal posterior densities for classification probabilities given the true state of a weld}
     \label{fig:reliability_posterior}
 \end{figure}
 
@@ -400,7 +403,7 @@ Figure \ref{fig:decision_analysis} shows the distribution of expected cost per r
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{Figures/decision_analysis.pdf}
-    \caption{Distribution of expected cost per radiograph for each strategy and true damage state, given uncertainty in model reliability and failure cost. The cost axes are limited to \pounds $10,000$, and $12\%$ of the samples in the lack of penetration panel lie beyond this limit}
+    \caption{Distribution of expected cost per radiograph for each strategy and true state, given uncertainty in model reliability and failure cost. The cost axes are limited to \pounds$10{,}000$, and $12\%$ of the samples in the lack of penetration panel lie beyond this limit}
     \label{fig:decision_analysis}
 \end{figure}
 
@@ -411,9 +414,9 @@ Figure \ref{fig:decision_analysis} shows the distribution of expected cost per r
     \textbf{True state (scenario)} & \textbf{Manual} & \textbf{Fully automated} & \textbf{Hybrid} \\
     \midrule
     No anomaly          & 350           & 125   & \textbf{22}  \\
-    Cracking            & \textbf{1350} & 1854  & 1680         \\
+    Cracking            & \textbf{1,350} & 1,854  & 1,680         \\
     Porosity            & 850           & 682   & \textbf{572} \\
-    Lack of penetration & \textbf{3350} & 6517  & 6591         \\
+    Lack of penetration & \textbf{3,350} & 6,517  & 6,591         \\
     \bottomrule
     \end{tabular}
     \caption{Expected cost of each strategy in each scenario (\pounds{} per radiograph). The risk-optimal strategy, $m^*$, in each scenario is highlighted in bold}
@@ -422,7 +425,7 @@ Figure \ref{fig:decision_analysis} shows the distribution of expected cost per r
 
 When no anomaly is present, manual evaluation incurs a high fixed cost, and the automated strategy incurs unnecessary repair costs from false positives. The hybrid strategy refers almost all of these to an inspector, and has the lowest cost. It is also optimal for porosity, which the model rarely misses, and for which a miss is least costly.
 
-For cracking and lack of penetration, manual evaluation is optimal. Two kinds of model error contribute. The first is a miss: the posterior mean probability that lack of penetration is classified as `no anomaly' ($3.4\%$) contributes \pounds $3,352$ to the expected cost of both strategies that use the model. The second is confusion between the two anomalies, which schedules the wrong repair: on average $26\%$ of lack of penetration is classified as cracking, and $17\%$ of cracking as lack of penetration. The hybrid strategy avoids the wrong repairs, at the cost of an inspection, but not the misses, since it only refers predicted anomalies to an inspector.
+For cracking and lack of penetration, manual evaluation is optimal. Two kinds of model error contribute. The first is a miss: the posterior mean probability that lack of penetration is classified as `no anomaly' ($3.4\%$) contributes \pounds$3{,}352$ to the expected cost of both strategies that use the model. The second is confusion between the two anomalies, which schedules the wrong repair: on average $26\%$ of lack of penetration is classified as cracking, and $17\%$ of cracking as lack of penetration. The hybrid strategy avoids the wrong repairs, at the cost of a manual evaluation, but not the misses, since it only refers predicted anomalies to an inspector.
 
 Since the optimal strategy differs between scenarios, the decision for a project depends on the anomalies expected. Figure \ref{fig:prevalence} shows the expected cost of each strategy against the proportion of welds with no anomaly, assuming an equal distribution among the three anomaly types. Manual evaluation is optimal when this proportion is below $77.0\%$, and the hybrid strategy when it is above. If all anomalies were lack of penetration this threshold would be $90.8\%$, and if all were cracking, $50.1\%$. If all were porosity, the hybrid strategy would be optimal at any proportion.
 
@@ -435,9 +438,9 @@ Since the optimal strategy differs between scenarios, the decision for a project
 
 \subsection{Value of perfect model verification} \label{sect:voi_results}
 
-For a project, the true state of each weld is not known when a strategy is selected, and the value of perfect model verification follows from the expected costs weighted by $\Pr(s)$, see Figure \ref{fig:prevalence}. It is approximately \pounds $57$ per radiograph when $77\%$ of welds have no anomaly, which is the threshold at which the optimal strategy changes. It falls to approximately \pounds $27$ per radiograph when this proportion is $70\%$, and to \pounds $1$ per radiograph when it is $90\%$. Verification of the model that costs more than this could not be justified. All values are per radiograph to which the decision applies. The number of radiographs that the selected strategy will be used to evaluate is not assumed here, so the cost of verification is to be expressed on the same basis before the two are compared. These limits are for a disproportion factor of one, and others are considered in Section \ref{sect:alarp_example}.
+For a project, the true state of each weld is not known when a strategy is selected, and the value of perfect model verification follows from the expected costs weighted by $\Pr(s)$, see Figure \ref{fig:prevalence}. It is approximately \pounds$57$ per radiograph when $77\%$ of welds have no anomaly, which is the threshold at which the optimal strategy changes. It falls to approximately \pounds$27$ per radiograph when this proportion is $70\%$, and to \pounds$1$ per radiograph when it is $90\%$. Verification of the model that costs more than this could not be justified. All values are per radiograph to which the decision applies. The number of radiographs that the selected strategy will be used to evaluate is not assumed here, so the cost of verification is to be expressed on the same basis before the two are compared. These limits are for a disproportion factor of one, and others are considered in Section \ref{sect:alarp_example}.
 
-The uncertainty in model reliability is the same in each case: the probability that the model misses lack of penetration is uncertain by a factor of seven (Section \ref{sect:reliability_results}). Its value is small away from the threshold because the expected costs of the strategies are then far enough apart that an improved understanding of model reliability is not expected to identify a different optimal strategy. Verification resources should therefore be concentrated where the information will most benefit decision-making, and not necessarily where model uncertainty is greatest.
+The uncertainty in model reliability is the same in each case: the probability that the model misses lack of penetration is uncertain by a factor of seven (Section \ref{sect:reliability_results}). The value of verification is small away from the threshold because the expected costs of the strategies are then far enough apart that an improved understanding of model reliability is not expected to identify a different optimal strategy. Verification resources should therefore be concentrated where the information will most benefit decision-making, and not necessarily where model uncertainty is greatest.
 
 \subsection{Sensitivity to costs and inspector reliability} \label{sect:sensitivity}
 
@@ -469,15 +472,15 @@ Table \ref{tab:sensitivity} shows the effect of changing one input at a time on 
     \label{tab:sensitivity}
 \end{table}
 
-Halving or doubling the cost inputs moves the threshold between $59\%$ and $88\%$. The optimal strategy in each of the four scenarios is the same in every case. Doubling the expected failure cost is equivalent to a disproportion factor of two (Section \ref{sect:alarp_example}). Treating each image as an independent test (Equation \ref{eq:conj_dirichlet}), and not each weld, would move the threshold only from $77.0\%$ to $75.8\%$, but would reduce the largest value of perfect model verification from \pounds $57$ to \pounds $9$ per radiograph, and so would justify less verification than the tests support. The mean of the reliability estimate, which sets the threshold, is almost unchanged, but its uncertainty, which sets the value of verification, is not. The VoI analysis therefore depends on how the uncertainty in reliability is estimated.
+Halving or doubling the cost inputs moves the threshold between $59\%$ and $88\%$. The optimal strategy in each of the four scenarios is the same in every case. Doubling the expected failure cost is equivalent to a disproportion factor of two (Section \ref{sect:alarp_example}). Treating each image as an independent test (Equation \ref{eq:conj_dirichlet}), and not each weld, would move the threshold only from $77.0\%$ to $75.8\%$, but would reduce the largest value of perfect model verification from \pounds$57$ to \pounds$9$ per radiograph, and so would justify less verification than the tests support. The mean of the reliability estimate, which sets the threshold, is almost unchanged, but its uncertainty, which sets the value of verification, is not. The VoI analysis therefore depends on how the uncertainty in reliability is estimated.
 
 The results are more sensitive to the reliability of the inspector, who has so far been assumed to make no errors. \label{sect:inspector}If an inspector instead misses an anomaly, and accepts the weld, with probability $q$, manual evaluation remains optimal only when $q$ is below $1.1\%$ for cracking and $3.4\%$ for lack of penetration. For porosity it is not optimal even when $q = 0$. The posterior mean probabilities that the model misses the same anomalies are $0.7\%$ for cracking, $3.4\%$ for lack of penetration, and $0.5\%$ for porosity. An inspector who misses more than these is less safe than the model. With $q = 5\%$, manual evaluation is not optimal for a project at any anomaly rate (Table \ref{tab:sensitivity}).
 
-Measured performance is outside these limits. In round-robin trials of the evaluation of weld radiographs, inspectors correctly reported between $64\%$ and $70\%$ of indications on average, with false call rates between $8\%$ and $20\%$, and the best inspector reported about $90\%$, with $2\%$ false calls \cite{Nockemann1991ReliabilityInspections, Fucsok2000HumanEvaluation, Fucsok2002ReliabilityFactor}. These rates are per indication, and are not directly comparable with the rates per image that describe the model, so inspector performance was treated as uncertain. The miss probability $q$ was given a uniform distribution between $0\%$ and $30\%$, and the probability $r$ of a false call, in which an inspector reports an anomaly in a weld that has none, a uniform distribution between $0\%$ and $20\%$. These ranges are assumptions. The range for $q$ is favourable to the inspector, since inspectors in the trials missed between $30\%$ and $36\%$ of indications on average. A false call was assumed to lead to a repair at the mean repair cost of the three anomaly types (\pounds $1,500$).
+Measured performance is outside these limits. In round-robin trials of the evaluation of weld radiographs, inspectors correctly reported between $64\%$ and $70\%$ of indications on average, with false call rates between $8\%$ and $20\%$, and the best inspector reported about $90\%$, with $2\%$ false calls \cite{Nockemann1991ReliabilityInspections, Fucsok2000HumanEvaluation, Fucsok2002ReliabilityFactor}. These rates are per indication, and are not directly comparable with the rates per image that describe the model, so inspector performance was treated as uncertain. The miss probability $q$ was given a uniform distribution between $0\%$ and $30\%$, and the probability $r$ of a false call, in which an inspector reports an anomaly in a weld that has none, a uniform distribution between $0\%$ and $20\%$. These ranges are assumptions. The range for $q$ is favourable to the inspector, since inspectors in the trials missed between $30\%$ and $36\%$ of indications on average. A false call was assumed to lead to a repair at the mean repair cost of the three anomaly types (\pounds$1{,}500$).
 
-Figure \ref{fig:inspector}(a) shows the optimal strategy for a project. At the mean of the ranges ($q = 15\%$, $r = 10\%$), the fully automated strategy is optimal unless more than $98.6\%$ of welds have no anomaly, when the hybrid strategy is. When every weld has an anomaly, manual evaluation is optimal only for an inspector who misses fewer than $2.3\%$ of anomalies, and above the threshold for the perfect inspector ($77\%$) it is not optimal anywhere in the range.
+Figure \ref{fig:inspector}(a) shows the optimal strategy for a project. At the mean of the ranges ($q = 15\%$, $r = 10\%$), the fully automated strategy is optimal unless more than $98.6\%$ of welds have no anomaly, in which case the hybrid strategy is optimal. When every weld has an anomaly, manual evaluation is optimal only for an inspector who misses fewer than $2.3\%$ of anomalies, and above the threshold for the perfect inspector ($77\%$) it is not optimal anywhere in the range.
 
-The VoPI changes accordingly, see Figure \ref{fig:inspector}(b). The VoPI on inspector performance is up to \pounds $45$ per radiograph, when every weld has an anomaly. The value of perfect model verification is zero when fewer than $90\%$ of welds have no anomaly: the decision then depends on what is unknown about the inspector, and not on what is unknown about the model. The exception is a project in which almost every weld is sound. At $98.6\%$ of welds with no anomaly, where the hybrid strategy replaces the fully automated one, the value of perfect model verification is \pounds $25$ per radiograph and the VoPI on inspector performance is \pounds $23$. Evidence of the reliability of existing practice is therefore required to the same standard as evidence of the reliability of the model, and the same calculation indicates how much it is worth.
+The VoPI changes accordingly, see Figure \ref{fig:inspector}(b). The VoPI on inspector performance is up to \pounds$45$ per radiograph, when every weld has an anomaly. The value of perfect model verification is zero when fewer than $90\%$ of welds have no anomaly: the decision then depends on what is unknown about the inspector, and not on what is unknown about the model. The exception is a project in which almost every weld is sound. At $98.6\%$ of welds with no anomaly, where the hybrid strategy replaces the fully automated one, the value of perfect model verification is \pounds$25$ per radiograph and the VoPI on inspector performance is \pounds$23$. Evidence of the reliability of existing practice is therefore required to the same standard as evidence of the reliability of the model, and the same calculation indicates how much it is worth.
 
 \begin{figure}
     \centering
@@ -499,11 +502,11 @@ Figure \ref{fig:cf_example} shows the search for one test image of lack of penet
     \label{fig:cf_example}
 \end{figure}
 
-The search was repeated for a sample of $24$ test images of lack of penetration. A counterfactual is only defined for an image that the model classifies correctly, so the sample was taken from these images. They were put in order of the probability that the model gave to lack of penetration and $24$ of the $415$ were taken at equal intervals, so that the sample covers the range of the model's confidence and was not selected by its result. The number of images was set by computing time, and they were classified by one of the five trained models, so the sample is an illustration and does not estimate how often a counterfactual exists.
+The search was repeated for a sample of $24$ test images of lack of penetration. A counterfactual is only defined for an image that the model classifies correctly, so the sample was taken from the $415$ test images of lack of penetration that one of the five trained models classified correctly. They were put in order of the probability that the model gave to lack of penetration and $24$ were taken at equal intervals, so that the sample covers the range of the model's confidence and was not selected by its result. The number of images was set by computing time, and the search was applied to only one of the five models, so the sample is an illustration and does not estimate how often a counterfactual exists.
 
 A counterfactual was found for $10$ of the $24$ images. The mean absolute change to a pixel was between $0.15\%$ and $0.78\%$ of the grey scale, and no pixel changed by more than $11\%$. For the other $14$ images no counterfactual was found in $1{,}500$ steps.
 
-Figure \ref{fig:cf_sample} indicates why. The last hidden layer of the model has $512$ units. A unit is described here as active for an image if its output for that image is greater than zero. The model is the same throughout, and only the image changes. Between $7$ and $13$ units were active for each original image. Fewer were active for the changed image in $8$ of the $10$ counterfactuals, and no more than $3$ where no counterfactual was found. A unit that is not active passes no gradient to the image. For $9$ of these $14$ images the gradient had fallen to zero, so the output of the model no longer responded to the image and the search could go no further. For the other $5$ it was still moving slowly when it was stopped. With no unit active, as for some of these images, the model gives the same output for any image, in which lack of penetration has the highest probability ($32\%$). Of the $14$ images, $13$ kept their class and one was assigned to cracking. The absence of a counterfactual therefore does not show that the classification of these images is robust: they were changed by a similar amount, and for most of them the output of the model had stopped responding to the image.
+Figure \ref{fig:cf_sample} indicates why. The last hidden layer of the model has $512$ units. A unit is described here as active for an image if its output for that image is greater than zero. The model is the same throughout, and only the image changes. Between $7$ and $13$ units were active for each original image. Fewer were active for the changed image in $8$ of the $10$ counterfactuals, and no more than $3$ where no counterfactual was found. A unit that is not active passes no gradient to the image. For $9$ of these $14$ images the gradient had fallen to zero, so the output of the model no longer responded to the image and the search could go no further. For the other $5$ it was still moving slowly when it was stopped. With no unit active, as for some of these images, the model gives the same output for any image, in which lack of penetration has the highest probability ($32\%$). Of the $14$ images, $13$ kept their class and one was assigned to cracking, which is a change of class but not to the target. The absence of a counterfactual therefore does not show that the classification of these images is robust: they were changed by a similar amount, and for most of them the output of the model had stopped responding to the image.
 
 \begin{figure}
     \centering
@@ -512,11 +515,11 @@ Figure \ref{fig:cf_sample} indicates why. The last hidden layer of the model has
     \label{fig:cf_sample}
 \end{figure}
 
-An unconstrained attack is expected to succeed, so the existence of a counterfactual is not itself a finding. What is informative is how small the changes are, which are upper bounds on the robustness of the model at these images (Equation \ref{eq:robustness}), and what they reveal: the classification of this anomaly rests on about ten of the $512$ hidden units, and in most cases a change too small to see was enough for the image to no longer activate them. The test results in Table \ref{tab:confusion_matrix} give no indication of this.
+An unconstrained attack is expected to succeed, so the existence of a counterfactual is not itself a finding. What is informative is how small the changes are, which are upper bounds on the robustness of the model at these images (Equation \ref{eq:robustness}), and what they reveal: the classification of this anomaly rests on about ten of the $512$ hidden units, and in most cases a change that averaged less than $1\%$ of the grey scale per pixel was enough for the image to no longer activate them. The test results in Table \ref{tab:confusion_matrix} give no indication of this.
 
-Figure \ref{fig:saliency} presents saliency maps for the radiograph in Figure \ref{fig:cf_example}(a). Both standard saliency and GRADient-weighted Class Activation Mapping (Grad-CAM)\footnote{Grad-CAM uses gradients from the final convolutional layer for noise reduction.} are concentrated on the dark horizontal band that indicates missing weld metal. The rows of the image that hold half of the standard saliency are $29\%$ of the image. They hold $75\%$ of the Grad-CAM map, but only $37\%$ of the changes made by the counterfactual. This agreement with the visible defect is consistent with a valid decision process, but it is evidence from a single image, and such maps should be validated before they are relied on in a safety case, for instance by measuring the change in class score when high-saliency pixels are perturbed, or their agreement with regions marked by inspectors.
+Figure \ref{fig:saliency} presents saliency maps for the radiograph in Figure \ref{fig:cf_example}(a). Both standard saliency and GRADient-weighted Class Activation Mapping (Grad-CAM)\footnote{Grad-CAM uses gradients from the final convolutional layer for noise reduction.} are concentrated on the dark horizontal band that indicates missing weld metal. The rows of the image that hold half of the standard saliency are $29\%$ of the image. They hold $75\%$ of the Grad-CAM map, but only $37\%$ of the changes made by the counterfactual. This agreement with the visible anomaly is consistent with a valid decision process, but it is evidence from a single image, and such maps should be validated before they are relied on in a safety case, for instance by measuring the change in class score when high-saliency pixels are perturbed, or their agreement with regions marked by inspectors.
 
-The two methods give different information. The saliency maps indicate that the model attends to the defect, and the counterfactuals show that this does not make its output robust. The changes to the images were constructed, and changes that do arise in operation, such as a different radiation source, detector, or exposure, were not tested. The result is therefore one of robustness, which does not alter the reliability estimate (Section \ref{sect:adversarial}), but limits the conditions under which that estimate can be relied on (Section \ref{sect:alarp_example}).
+The two methods give different information. The saliency maps indicate that the model attends to the anomaly, and the counterfactuals show that this does not make its output robust. The changes to the images were constructed, and changes that do arise in operation, such as a different radiation source, detector, or exposure, were not tested. The result is therefore one of robustness, which does not alter the reliability estimate (Section \ref{sect:adversarial}), but limits the conditions under which that estimate can be relied on (Section \ref{sect:alarp_example}).
 
 \begin{figure}
     \centering
@@ -529,7 +532,7 @@ The two methods give different information. The saliency maps indicate that the 
 
 The results are now brought together to answer the question posed for this example: when can manual evaluation be replaced by an automated or hybrid strategy?
 
-\textbf{Against a perfect inspector, replacement must pass the test of gross disproportion.} A perfect inspector accepts no anomaly, so manual evaluation has no expected failure cost. Both strategies that use the model accept the anomalies that it misses, at an expected failure cost of \pounds $329$ per radiograph for cracking, \pounds $46$ for porosity, and \pounds $3,352$ for lack of penetration. Replacing manual evaluation therefore reduces cost and increases safety risk, and is permitted only where the additional cost of manual evaluation is grossly disproportionate to the safety benefit that it provides (Section \ref{sect:voi}). The ratio of the two increases with the proportion of welds that have no anomaly, since a sound weld incurs the additional cost of manual evaluation and provides no safety benefit. Table \ref{tab:alarp} gives the proportion above which it exceeds each disproportion factor, and the hybrid strategy can replace manual evaluation: $77\%$ for a factor of one, and $97.4\%$ for a factor of $10$. Below these thresholds manual evaluation is required.
+\textbf{Against a perfect inspector, replacement must pass the test of gross disproportion.} A perfect inspector accepts no anomaly, so manual evaluation has no expected failure cost. Both strategies that use the model accept the anomalies that it misses, at an expected failure cost of \pounds$329$ per radiograph for cracking, \pounds$46$ for porosity, and \pounds$3{,}352$ for lack of penetration. Replacing manual evaluation therefore reduces cost and increases safety risk, and is permitted only where the additional cost of manual evaluation is grossly disproportionate to the safety benefit that it provides (Section \ref{sect:voi}). The ratio of the two increases with the proportion of welds that have no anomaly, since a sound weld incurs the additional cost of manual evaluation and provides no safety benefit. Table \ref{tab:alarp} gives the proportion above which this ratio exceeds each disproportion factor, so that the hybrid strategy can replace manual evaluation: $77\%$ for a factor of one, and $97.4\%$ for a factor of $10$. Below these thresholds manual evaluation is required.
 
 \begin{table}[htbp]
     \centering
@@ -544,15 +547,15 @@ The results are now brought together to answer the question posed for this examp
     $10$ & $97.4\%$ & $67$ \\
     \bottomrule
     \end{tabular}
-    \caption{The ALARP test for replacing manual evaluation by a perfect inspector, for an equal distribution among the three anomaly types. Threshold: the proportion of welds with no anomaly above which the hybrid strategy can replace manual evaluation, when failure costs are multiplied by the disproportion factor. Largest VoPI: the largest value of perfect model verification over all such proportions (\pounds{} per radiograph)}
+    \caption{The ALARP test for replacing manual evaluation, when the inspector is perfect, for an equal distribution among the three anomaly types. Threshold: the proportion of welds with no anomaly above which the hybrid strategy can replace manual evaluation, when failure costs are multiplied by the disproportion factor. Largest VoPI: the largest value of perfect model verification over all such proportions (\pounds{} per radiograph)}
     \label{tab:alarp}
 \end{table}
 
-\textbf{The same test limits the verification of the model that can be required.} The largest value of perfect model verification is between \pounds $57$ and \pounds $67$ per radiograph over these factors (Table \ref{tab:alarp}). Verification that costs more than this for each radiograph to be evaluated cannot be required, whatever it would show. This value also falls as tests accumulate: had two or four times as many welds been tested, with the same results, it would be \pounds $42$ or \pounds $30$ per radiograph at a factor of one. This is the sense in which VoI identifies the point at which the cost of further verification becomes disproportionate.
+\textbf{The same test limits the verification of the model that can be required.} The largest value of perfect model verification is between \pounds$57$ and \pounds$67$ per radiograph over these factors (Table \ref{tab:alarp}). Verification that costs more than this for each radiograph to be evaluated cannot be required, whatever it would show. This value also falls as tests accumulate: had two or four times as many welds been tested, with the same results, it would be \pounds$42$ or \pounds$30$ per radiograph at a factor of one. This is the sense in which VoI identifies the point at which the cost of further verification becomes disproportionate.
 
-\textbf{Against a realistic inspector, automation is the safer option.} An inspector who misses more anomalies than the model is less safe than it. Inspectors in published trials missed indications at much higher rates than the model missed anomalies, although the two rates are not directly comparable (Section \ref{sect:sensitivity}). Replacement then reduces safety risk as well as cost, so the test of gross disproportion does not arise, and the criterion that a new system is at least as safe as the one it replaces is also met (Section \ref{sect:literature}). The decision then depends on evidence of inspector performance, and not on further verification of the model: the VoPI on inspector performance is the greater of the two (Figure \ref{fig:inspector}).
+\textbf{Against a realistic inspector, automation is the safer option.} An inspector who misses more anomalies than the model is less safe than it. Inspectors in published trials missed indications at much higher rates than the model missed anomalies, although the two rates are not directly comparable (Section \ref{sect:sensitivity}). Replacement then reduces safety risk as well as cost, so the test of gross disproportion does not arise, and the criterion that a new system is at least as safe as the one it replaces is also met (Section \ref{sect:literature}). The decision then depends on evidence of inspector performance, and not on further verification of the model: the VoPI on inspector performance is the greater of the two, except where almost every weld is sound (Figure \ref{fig:inspector}).
 
-\textbf{The argument holds only for radiographs that resemble the test set.} Each of these results depends on the reliability estimate, and therefore on test images from a single source. Testing to failure showed that the margin against the most costly error can be small: for $10$ of $24$ images it was caused by changes that were too small to see (Section \ref{sect:expl}). The model can therefore be relied on only where radiographs are acquired under the conditions of the test data. A safety case would state these conditions, require monitoring against them, and require new tests before the model is used outside them. The value of such tests can be calculated in the same way, by treating the new conditions as scenarios with their own reliability estimates, which is not done here.
+\textbf{The argument holds only for radiographs that resemble the test set.} Each of these results depends on the reliability estimate, and therefore on test images from a single source. Testing to failure showed that the margin against the most costly error can be small: for $10$ of $24$ images it was caused by changes that averaged less than $1\%$ of the grey scale per pixel (Section \ref{sect:expl}). The model can therefore be relied on only where radiographs are acquired under the conditions of the test data. A safety case would state these conditions, require monitoring against them, and require new tests before the model is used outside them. The value of such tests can be calculated in the same way, by treating the new conditions as scenarios with their own reliability estimates, which is not done here.
 
 The inputs to this argument, which are illustrative here, are for a duty holder to establish: the costs, the performance of the inspectors, the disproportion factor, and the proportion of welds that are sound. With them, the calculation above is the quantitative part of an argument that model risk is ALARP.
 
@@ -565,7 +568,7 @@ If the safety of physical infrastructure depends on a complex model, then model 
 \begin{enumerate}
     \item \textbf{identify model-decision boundaries}: duty holders should document how model outputs translate into operational decisions and consequences, for the model's operational domain, credible scenarios, and potential failure modes. Decision diagrams and decision rules (Section \ref{sect:decisions}) make this explicit. This is the hazard identification for the model.
 
-    \item \textbf{review the quantification of model risk}: model performance should be quantified probabilistically, as `cherry picked' instances and point estimates are not sufficiently informative to evaluate risk. The comparison should include existing practice, with evidence for its reliability (Sections \ref{sect:risk_quant} and \ref{sect:inspector}).
+    \item \textbf{review the quantification of model risk}: model performance should be quantified probabilistically, as `cherry-picked' instances and point estimates are not sufficiently informative to evaluate risk. The comparison should include existing practice, with evidence for its reliability (Sections \ref{sect:risk_quant} and \ref{sect:inspector}).
 
     \item \textbf{examine how the model fails}: adversarial testing should be directed at the most costly errors (Sections \ref{sect:adversarial} and \ref{sect:expl}). Its results indicate the margin against these errors and the conditions under which the reliability estimate holds, which should be stated as conditions for the use of the model.
 
@@ -578,7 +581,7 @@ If the safety of physical infrastructure depends on a complex model, then model 
 
 \subsection{Limitations and wider application}
 
-The results of the example depend on its inputs, and most of all on the assumed reliability of manual inspection (Section \ref{sect:sensitivity}). The costs are illustrative and include no explicit valuation of harm to people, so the example demonstrates how an ALARP argument for model risk is made, and is not a safety case for automated radiography. Whether a risk is tolerable is a separate judgement \cite{HealthandSafetyExecutive2001ReducingPeople}, which the framework does not address.
+The results of the example depend on its inputs, and most of all on the assumed reliability of manual evaluation (Section \ref{sect:sensitivity}). The costs are illustrative and include no explicit valuation of harm to people, so the example demonstrates how an ALARP argument for model risk is made, and is not a safety case for automated radiography. Whether a risk is tolerable is a separate judgement \cite{HealthandSafetyExecutive2001ReducingPeople}, which the framework does not address.
 
 Data distributions drift with changes in the operational environment, regulation, or the underlying system \cite{Lu2020}, and the expected costs and VoI reported here would then be optimistic. The analysis should therefore be repeated when drift is detected or the model is retrained, since the risk-based ranking of strategies may change.
 
@@ -594,7 +597,7 @@ A model that informs a safety decision introduces a model risk: the expected con
 
 The question in the title could not be answered for the model alone. In the weld radiograph example, whether replacing manual evaluation was ALARP depended less on what was unknown about the model than on what was unknown about the inspector. Against a perfect inspector, the model saved cost at the expense of safety, and a hybrid strategy could replace manual evaluation only where more than $77\%$ of welds had no anomaly, or more than $97.4\%$ with a disproportion factor of $10$. Against an inspector more likely than the model to miss an anomaly, automation reduced safety risk as well as cost. Over a range of inspector performance informed by published trials, information on inspector performance was worth more than further verification of the model, except where almost every weld was sound. Evidence for the reliability of existing practice is therefore as important to an ALARP argument as evidence for the reliability of the model.
 
-Three further results qualify the evidence on the model. Measured on welds that it had not been trained on, its accuracy was $83\%$, and not the $99\%$ obtained from the split provided with the dataset. Verification was most valuable where competing strategies were closely matched, and not where model uncertainty was greatest. For the most consequential anomaly, changes to an image that were too small to see changed its classification in $10$ of $24$ images, which the test results did not reveal. The costs in the example are illustrative, so these results demonstrate the method, and are not a safety case for a particular application.
+Three further results qualify the evidence on the model. Measured on welds that it had not been trained on, its accuracy was $83\%$, and not the $99\%$ obtained from the split provided with the dataset. Verification was most valuable where competing strategies were closely matched, and not necessarily where model uncertainty was greatest. For the most consequential anomaly, changes to an image that averaged less than $1\%$ of the grey scale per pixel changed its classification in $10$ of $24$ images, which the test results did not reveal. The costs in the example are illustrative, so these results demonstrate the method, and are not a safety case for a particular application.
 
 \section*{Code and data availability}
 
@@ -606,7 +609,7 @@ Domenic Di Francesco is supported by the Ecosystem Leadership Award under the EP
 
 Some computations described in this paper were performed using the Baskerville Tier 2 HPC service (https://www.baskerville.ac.uk/). Baskerville was funded by the EPSRC and UKRI through the World Class Labs scheme (EP/T022221/1) and the Digital Research Infrastructure programme (EP/W032244/1) and is operated by Advanced Research Computing at the University of Birmingham.
 
-The authors would like to thank our colleagues for reviewing the work and providing useful inputs, in particular Fiona McGarry and Nicolas Hall (Health and Safety Executive), Graeme West (University of Strathclyde, The Alan Turing Institute) and Justin Bunker (University of Cambridge).
+The authors thank their colleagues for reviewing the work and providing useful inputs, in particular Fiona McGarry and Nicolas Hall (Health and Safety Executive), Graeme West (University of Strathclyde, The Alan Turing Institute) and Justin Bunker (University of Cambridge).
 
 \bibliography{refs}
 

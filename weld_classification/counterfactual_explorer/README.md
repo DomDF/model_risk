@@ -45,6 +45,10 @@ An image can be changed in three ways:
 
 While an attack runs, the radiograph is replaced by the difference view, which shows the
 changes as they are made (orange where the image has been made lighter, blue where darker).
+The colours are on a fixed scale, so they become brighter as an image is changed further and
+can be compared between images and attacks: a pixel is shown in full colour when it has
+changed by 10% of the grey scale or more, and the brightness follows the square root of the
+change, so that the small changes of a targeted attack can still be seen.
 The Image button, or the 1 key, shows the changed radiograph again.
 
 The panels beside the radiograph show what the classifier gives for the changed image:
