@@ -1,6 +1,20 @@
 # Previous revisions and unused files, kept locally only
 archive/
 
+# Manuscript figures, supporting files and the submission bundle, kept locally only
+paper/Files/
+paper/Figures/
+paper/submission/
+
+# R scripts, session history and stray plot output
+*.R
+.Rhistory
+Rplots.pdf
+
+# LaTeX class files and the submission bundle script
+*.cls
+make_submission.py
+
 # macOS
 .DS_Store
 .AppleDouble
