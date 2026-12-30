@@ -99,6 +99,4 @@ If you use this work, please cite the preprint:
 
 ## Acknowledgements
 
-Domenic Di Francesco is supported by the Ecosystem Leadership Award under the EPSRC Grant
-EP/X03870X/1, and The Alan Turing Institute. Some computations were performed using the
-Baskerville Tier 2 HPC service.
+Domenic Di Francesco is supported by the Ecosystem Leadership Award under the EPSRC Grant EP/X03870X/1, and The Alan Turing Institute. Some computations were performed using the Baskerville Tier 2 HPC service.
